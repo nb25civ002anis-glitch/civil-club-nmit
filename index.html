@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Civil Club NMIT | Beyond Classrooms. Building Tomorrow.</title>
+    <meta name="description" content="Civil Club NMIT showcases student engineering projects, club events, achievements and opportunities to join the NMIT Civil Engineering community.">
+    <meta property="og:title" content="Civil Club NMIT">
+    <meta property="og:description" content="Beyond Classrooms. Building Tomorrow.">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <div class="logo">
+                <div class="logo-mark">
+                    <img class="website-logo" alt="Civil Club logo" hidden>
+                    <span class="default-logo-mark">CE</span>
+                </div>
+                <div>
+                    <h2>Civil Club</h2>
+                    <span>NMIT • Civil Engineering</span>
+                </div>
+            </div>
+
+            <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNavigation">☰</button>
+            <nav id="primaryNavigation">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="events.html">Events</a>
+                <a href="#team">Team</a>
+                <a href="#gallery">Gallery</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="#announcements">Announcements</a>
+            </nav>
+
+            <a href="#contact" class="nav-button">Join Us</a>
+
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+
+            <div class="hero-badge">
+                NMIT • DEPARTMENT OF CIVIL ENGINEERING
+            </div>
+
+            <h1>
+                Building Ideas.<br>
+                <span>Engineering Tomorrow.</span>
+            </h1>
+
+            <p>
+                The official student club of the Civil Engineering Department,
+                bringing together innovation, engineering, sustainability and
+                real-world problem solving.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="projects.html" class="btn primary-btn">
+                    Explore Our Work
+                </a>
+
+                <a href="#about" class="btn secondary-btn">
+                    Discover the Club
+                </a>
+            </div>
+
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            ↓
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span>WHO WE ARE</span>
+                <h2>Engineering Beyond the Classroom</h2>
+                <p>
+                    We are a student-driven Civil Engineering community focused
+                    on transforming classroom knowledge into practical
+                    engineering experiences.
+                </p>
+            </div>
+
+            <div class="about-grid">
+
+                <div class="about-card">
+                    <div class="card-icon">🏗️</div>
+                    <h3>Build</h3>
+                    <p>
+                        Turn engineering concepts into practical projects,
+                        prototypes and solutions.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <div class="card-icon">💡</div>
+                    <h3>Innovate</h3>
+                    <p>
+                        Explore emerging technologies and create solutions for
+                        real-world engineering challenges.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <div class="card-icon">🌱</div>
+                    <h3>Sustain</h3>
+                    <p>
+                        Promote sustainable infrastructure and responsible
+                        engineering practices.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <div class="card-icon">🤝</div>
+                    <h3>Collaborate</h3>
+                    <p>
+                        Connect students through teamwork, competitions,
+                        workshops and technical events.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="section light-section">
+        <div class="container">
+            <div class="section-heading">
+                <span>EXPLORE</span>
+                <h2>Discover Civil Club</h2>
+                <p>Browse published projects and find current club events.</p>
+            </div>
+            <div class="about-grid">
+                <a class="about-card" href="projects.html">
+                    <div class="card-icon" aria-hidden="true">🏗️</div>
+                    <h3>Projects</h3>
+                    <p>Explore the project showcase or submit work for review.</p>
+                </a>
+                <a class="about-card" href="events.html">
+                    <div class="card-icon" aria-hidden="true">📅</div>
+                    <h3>Events</h3>
+                    <p>See published events and register when registration is open.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+        <!-- TEAM -->
+    <section id="team" class="section dark-section">
+
+        <div class="container">
+
+            <div class="section-heading dark-heading">
+                <span>THE PEOPLE</span>
+                <h2>Meet the Team</h2>
+                <p>
+                    Students working together to build a stronger Civil
+                    Engineering community.
+                </p>
+            </div>
+
+            <div class="team-grid">
+                <!-- Team members loaded dynamically by JavaScript -->
+                <div class="empty-state">Loading team members...</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+   <!-- GALLERY -->
+<section id="gallery" class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>OUR MOMENTS</span>
+            <h2>Gallery</h2>
+            <p>
+                A glimpse into our hackathons, events, workshops and
+                student activities.
+            </p>
+        </div>
+
+        <div id="publicGallery" class="gallery-grid">
+
+            <div class="empty-state">
+                Loading gallery...
+            </div>
+
+        </div>
+
+        <div class="gallery-toggle-row">
+            <button
+                id="publicGalleryToggle"
+                class="gallery-toggle"
+                type="button"
+                aria-controls="publicGallery"
+                aria-expanded="false"
+                hidden
+            >
+                View More <span aria-hidden="true">→</span>
+            </button>
+        </div>
+
+    </div>
+
+</section>
+    <!-- ACHIEVEMENTS -->
+
+<section id="achievements" class="section light-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>OUR ACHIEVEMENTS</span>
+
+            <h2>Achievements & Recognition</h2>
+
+            <p>
+                Celebrating the achievements, awards and milestones
+                of our Civil Engineering community.
+            </p>
+
+        </div>
+
+        <div
+            id="achievements-list"
+            class="achievement-grid"
+        >
+
+            <div class="empty-state">
+                Loading achievements...
+            </div>
+
+        </div>
+
+        <div class="achievement-preview-action">
+            <a class="btn primary-btn" href="achievements.html">View All Achievements</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+    <section id="announcements" class="section light-section">
+        <div class="container">
+            <div class="section-heading">
+                <span>CLUB UPDATES</span>
+                <h2>Latest Announcements</h2>
+                <p>News and updates published by the Civil Club team.</p>
+            </div>
+            <div id="publicAnnouncements" class="announcement-grid" aria-live="polite">
+                <p class="empty-state">Loading announcements…</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+
+        <div class="container contact-content">
+
+            <span>JOIN THE COMMUNITY</span>
+
+            <h2>Let's Build Something<br>That Matters.</h2>
+
+            <p>
+                Interested in Civil Engineering, technology, innovation or
+                sustainability? Become part of the Civil Club.
+            </p>
+
+           <a href="#" class="btn primary-btn contact-link">
+                Contact the Club
+            </a>
+            <p class="contact-email">
+                📧 <span id="contactEmailDisplay">Loading email...</span>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="container footer-content">
+
+            <div>
+                <h2>Civil Club</h2>
+                <p>
+                    Department of Civil Engineering<br>
+                    Nitte Meenakshi Institute of Technology
+                </p>
+            </div>
+
+            <div class="footer-right">
+                <p>Student • Innovation • Engineering</p>
+                <p>© 2026 Civil Engineering Club</p>
+                <a href="admin/login.html" class="admin-login-link">Admin Login</a>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>

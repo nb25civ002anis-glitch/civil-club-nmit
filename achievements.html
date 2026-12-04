@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements | Civil Club NMIT</title>
+    <meta name="description" content="Explore achievements and recognition from the Civil Club NMIT community.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a class="logo" href="index.html#home">
+                <div class="logo-mark">
+                    <img class="website-logo" alt="Civil Club logo" hidden>
+                    <span class="default-logo-mark">CE</span>
+                </div>
+                <div>
+                    <h2>Civil Club</h2>
+                    <span>NMIT • Civil Engineering</span>
+                </div>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNavigation">☰</button>
+            <nav id="primaryNavigation">
+                <a href="index.html#home">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="events.html">Events</a>
+                <a href="index.html#team">Team</a>
+                <a href="index.html#gallery">Gallery</a>
+                <a href="achievements.html" aria-current="page">Achievements</a>
+                <a href="index.html#announcements">Announcements</a>
+            </nav>
+            <a href="index.html#contact" class="nav-button">Join Us</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="section light-section achievements-page-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span>OUR ACHIEVEMENTS</span>
+                    <h1>Achievements &amp; Recognition</h1>
+                    <p>Celebrating the work and recognition of our Civil Engineering community.</p>
+                </div>
+                <div class="achievement-controls" aria-label="Achievement filters">
+                    <label>
+                        <span>Search achievements</span>
+                        <input id="achievementSearch" type="search" placeholder="Search title, event, award or team">
+                    </label>
+                    <label>
+                        <span>Category</span>
+                        <select id="achievementCategoryFilter">
+                            <option value="">All categories</option>
+                            <option>Hackathon Achievements</option>
+                            <option>Technical Competitions</option>
+                            <option>Academic Achievements</option>
+                            <option>Research and Publications</option>
+                            <option>Innovation and Startups</option>
+                            <option>Club Achievements</option>
+                            <option>Awards and Recognitions</option>
+                        </select>
+                    </label>
+                </div>
+                <div id="achievementsCatalog" class="achievement-grid achievement-catalog" aria-live="polite">
+                    <p class="empty-state">Loading achievements...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h2>Civil Club</h2>
+                <p>Department of Civil Engineering<br>Nitte Meenakshi Institute of Technology</p>
+            </div>
+            <div class="footer-right">
+                <p>Student • Innovation • Engineering</p>
+                <p>© 2026 Civil Engineering Club</p>
+                <a href="admin/login.html" class="admin-login-link">Admin Login</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="achievementDetailsModal" class="project-modal achievement-details-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="achievementDetailsTitle">
+        <div class="project-modal-overlay" data-close-achievement-modal></div>
+        <div class="project-modal-content achievement-details-content">
+            <button type="button" class="project-modal-close" data-close-achievement-modal aria-label="Close achievement details">×</button>
+            <div class="project-modal-body">
+                <span id="achievementDetailsCategory" class="project-category"></span>
+                <h2 id="achievementDetailsTitle"></h2>
+                <div id="achievementDetailsMeta" class="achievement-detail-meta"></div>
+                <p id="achievementDetailsDescription" class="project-modal-description"></p>
+                <div id="achievementDetailsAssets" class="achievement-detail-assets"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>

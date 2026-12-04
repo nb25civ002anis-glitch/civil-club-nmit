@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Civil Club NMIT</title>
+    <meta name="description" content="Explore Civil Club NMIT projects and submit student work for review.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a class="logo" href="index.html#home">
+                <div class="logo-mark">
+                    <img class="website-logo" alt="Civil Club logo" hidden>
+                    <span class="default-logo-mark">CE</span>
+                </div>
+                <div>
+                    <h2>Civil Club</h2>
+                    <span>NMIT • Civil Engineering</span>
+                </div>
+            </a>
+            <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNavigation">☰</button>
+            <nav id="primaryNavigation">
+                <a href="index.html#home">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="projects.html" aria-current="page">Projects</a>
+                <a href="events.html">Events</a>
+                <a href="index.html#team">Team</a>
+                <a href="index.html#gallery">Gallery</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="index.html#announcements">Announcements</a>
+            </nav>
+            <a href="index.html#contact" class="nav-button">Join Us</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="section light-section projects-page-section" style="padding-top: 145px;">
+            <div class="container">
+                <div class="section-heading">
+                    <span>OUR WORK</span>
+                    <h1>Projects &amp; Innovation</h1>
+                    <p>Explore projects published by the Civil Club community.</p>
+                </div>
+                <div class="project-controls" aria-label="Project filters">
+                    <label>
+                        <span>Search projects</span>
+                        <input id="projectSearch" type="search" placeholder="Search by title or technology">
+                    </label>
+                    <label>
+                        <span>Category</span>
+                        <select id="projectCategoryFilter">
+                            <option value="">All categories</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Status</span>
+                        <select id="projectStatusFilter">
+                            <option value="">All statuses</option>
+                            <option value="completed">Completed</option>
+                            <option value="ongoing">Ongoing</option>
+                            <option value="upcoming">Upcoming</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="project-grid" aria-live="polite">
+                    <p class="project-loading" role="status">Loading projects...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="project-submit" class="section projects-submission-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span>STUDENT SUBMISSION</span>
+                    <h2>Share Your Engineering Work</h2>
+                    <p>Submissions remain pending until an administrator reviews them.</p>
+                </div>
+                <form id="projectSubmissionForm" class="submission-form">
+                    <div class="form-grid">
+                        <label>Project title<input name="title" type="text" required></label>
+                        <label>Category
+                            <select name="category" required>
+                                <option value="">Select category</option>
+                                <option>Structural Engineering</option>
+                                <option>Transportation Engineering</option>
+                                <option>Environmental Engineering</option>
+                                <option>Water Resources</option>
+                                <option>BIM and Digital Construction</option>
+                                <option>Artificial Intelligence in Civil Engineering</option>
+                                <option>Smart Cities and IoT</option>
+                                <option>Sustainable Construction</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>Description<textarea name="description" rows="5" required></textarea></label>
+                    <div class="form-grid">
+                        <label>Technologies and software<input name="technologies" type="text"></label>
+                        <label>GitHub URL<input name="github_url" type="url" placeholder="https://github.com/..."></label>
+                        <label>Live demonstration URL<input name="live_url" type="url" placeholder="https://..."></label>
+                        <label>Demonstration video URL<input name="demo_video_url" type="url" placeholder="https://youtube.com/..."></label>
+                    </div>
+                    <label>Team member names and profile links<textarea name="team_members" rows="4" placeholder="Name — profile links — role and contribution"></textarea></label>
+                    <p id="projectSubmissionMessage" class="form-message" aria-live="polite"></p>
+                    <button class="btn primary-btn" type="submit">Submit for Review</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h2>Civil Club</h2>
+                <p>Department of Civil Engineering<br>Nitte Meenakshi Institute of Technology</p>
+            </div>
+            <div class="footer-right">
+                <p>Student • Innovation • Engineering</p>
+                <p>© 2026 Civil Engineering Club</p>
+                <a href="admin/login.html" class="admin-login-link">Admin Login</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="projectModal" class="project-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="projectModalTitle">
+        <div class="project-modal-overlay"></div>
+        <div class="project-modal-content">
+            <button type="button" class="project-modal-close" id="projectModalClose" aria-label="Close project details">×</button>
+            <div id="projectModalImage" class="project-modal-image">
+                <img id="projectModalCover" class="project-modal-cover" alt="" hidden>
+                <span class="project-modal-image-mark" aria-hidden="true"></span>
+            </div>
+            <div class="project-modal-body">
+                <span id="projectModalCategory" class="project-category"></span>
+                <h2 id="projectModalTitle"></h2>
+                <div id="projectModalHackathon" class="project-modal-hackathon"></div>
+                <div id="projectModalStatus" class="project-modal-status"></div>
+                <p id="projectModalDescription" class="project-modal-description"></p>
+                <div id="projectModalTeam" class="project-modal-team"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>

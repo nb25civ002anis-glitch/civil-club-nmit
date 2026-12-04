@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accept Admin Invitation | Civil Club NMIT</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="login-page">
+    <main class="login-container">
+        <section class="login-card">
+            <div class="club-logo">CE</div>
+            <p class="login-department">NMIT • CIVIL ENGINEERING</p>
+            <h1>Accept Invitation</h1>
+            <p class="login-subtitle">Create a password to activate your administrator account.</p>
+            <form id="acceptInviteForm" hidden>
+                <label for="newPassword">New password</label>
+                <input id="newPassword" type="password" minlength="12" autocomplete="new-password" required>
+                <label for="confirmPassword">Confirm password</label>
+                <input id="confirmPassword" type="password" minlength="12" autocomplete="new-password" required>
+                <p id="acceptInviteMessage" class="error-message" aria-live="polite"></p>
+                <button id="acceptInviteButton" type="submit">Set Password &amp; Accept</button>
+            </form>
+            <p id="inviteStatus" class="error-message" role="status">Checking invitation…</p>
+            <a href="login.html" class="back-link">← Go to Admin Login</a>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="accept-invite.js"></script>
+</body>
+</html>

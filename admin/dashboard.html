@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Civil Club | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="club-logo">CE</div>
+
+            <div>
+                <strong>Civil Club</strong>
+                <span>Admin Panel</span>
+            </div>
+        </div>
+
+        <nav class="admin-nav">
+
+            <button class="nav-item active" data-section="overview" title="Overview">
+                <span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Overview</span>
+            </button>
+
+            <button class="nav-item" data-section="settings" title="Website Settings">
+                <span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-label">Website Settings</span>
+            </button>
+
+            <button class="nav-item" data-section="projects" title="Projects">
+                <span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Projects</span>
+            </button>
+
+            <button class="nav-item" data-section="events" title="Events">
+                <span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Events</span>
+            </button>
+
+            <button class="nav-item" data-section="team" title="Team">
+                <span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">Team</span>
+            </button>
+
+            <button class="nav-item" data-section="gallery" title="Gallery">
+                <span class="nav-icon" aria-hidden="true">▧</span><span class="nav-label">Gallery</span>
+            </button>
+
+            <button class="nav-item" data-section="achievements" data-roles="super_admin" title="Achievements">
+                <span class="nav-icon" aria-hidden="true">★</span><span class="nav-label">Achievements</span>
+            </button>
+            <button class="nav-item" data-section="announcements" data-roles="super_admin,content_manager" title="Announcements">
+                <span class="nav-icon" aria-hidden="true">◉</span><span class="nav-label">Announcements</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="../index.html" class="view-site" title="View Website">
+                <span class="nav-icon" aria-hidden="true">↗</span><span class="nav-label">View Website</span>
+            </a>
+
+            <button id="logoutButton" class="logout-button" title="Logout">
+                <span class="nav-icon" aria-hidden="true">↪</span><span class="nav-label">Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <p class="dashboard-label">
+                    NMIT • CIVIL ENGINEERING
+                </p>
+
+                <h1 id="pageTitle">
+                    Dashboard
+                </h1>
+            </div>
+
+            <div class="admin-status">
+                <span class="status-dot"></span>
+                Administrator
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="dashboard-section active-section">
+
+            <div class="welcome-box">
+
+                <div>
+                    <p class="dashboard-label">
+                        CIVIL CLUB MANAGEMENT
+                    </p>
+
+                    <h2>
+                        Welcome to the Admin Dashboard
+                    </h2>
+
+                    <p>
+                        Manage your Civil Club website content from one place.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card" data-roles="super_admin,admin">
+                    <span>👥</span>
+                    <h3 id="membersCount">0</h3>
+                    <p>Members</p>
+                </div>
+
+                <div class="stat-card" data-roles="super_admin,admin,content_manager">
+                    <span>🚧</span>
+                    <h3 id="projectsCount">0</h3>
+                    <p>Projects</p>
+                </div>
+
+                <div class="stat-card" data-roles="super_admin,admin,content_manager">
+                    <span>🏆</span>
+                    <h3 id="hackathonsCount">0</h3>
+                    <p>Hackathons</p>
+                </div>
+
+                <div class="stat-card" data-roles="super_admin,admin">
+                    <span>📅</span>
+                    <h3 id="eventsCount">0</h3>
+                    <p>Events</p>
+                </div>
+                <div class="stat-card" data-roles="super_admin">
+                    <span>★</span>
+                    <h3 id="achievementsCount">0</h3>
+                    <p>Achievements</p>
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+                <h2>Quick Actions</h2>
+
+                <div class="action-grid">
+
+                    <button data-section="projects" data-roles="super_admin,admin,content_manager">
+                        + Add Project
+                    </button>
+
+                    <button data-section="events" data-roles="super_admin,admin">
+                        + Add Event
+                    </button>
+
+                    <button data-section="team" data-roles="super_admin,admin">
+                        + Add Team Member
+                    </button>
+
+                    <button data-section="gallery" data-roles="super_admin,admin,content_manager">
+                        + Add Photos
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+
+        <section id="settings" class="dashboard-section" data-roles="super_admin">
+
+            <div class="section-heading">
+                <div>
+                    <p class="dashboard-label">
+                        WEBSITE
+                    </p>
+
+                    <h2>Website Settings</h2>
+                </div>
+
+                <button id="saveSettingsButton" class="primary-button">
+                    Save Changes
+                </button>
+            </div>
+
+
+            <div class="form-card">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Club Name</label>
+                        <input id="clubName" type="text">
+                    </div>
+
+                    <div>
+                        <label>Institution</label>
+                        <input id="institutionName" type="text">
+                    </div>
+
+                    <div>
+                        <label>Department</label>
+                        <input id="departmentName" type="text">
+                    </div>
+
+                    <div>
+                        <label>Tagline</label>
+                        <input id="tagline" type="text">
+                    </div>
+
+                    <div>
+                        <label>Contact Email</label>
+                        <input id="contactEmail" type="email" placeholder="club@example.com">
+                    </div>
+
+                </div>
+
+
+                <label>Description</label>
+
+                <textarea
+                    id="clubDescription"
+                    rows="5"
+                ></textarea>
+
+            </div>
+
+            <div class="form-card website-logo-settings">
+                <div>
+                    <p class="dashboard-label">BRAND ASSET</p>
+                    <h3>Website Logo</h3>
+                    <p class="form-help">Upload an optional logo for the public website navbar.</p>
+                </div>
+
+                <div class="logo-preview" id="logoPreview">
+                    <img id="websiteLogoPreview" alt="Current website logo" hidden>
+                    <span id="defaultLogoPreview">CE</span>
+                </div>
+
+                <input id="websiteLogoInput" type="file" accept="image/*">
+                <div class="logo-actions">
+                    <button type="button" id="uploadLogoButton" class="primary-button">Upload / Save Logo</button>
+                    <button type="button" id="removeLogoButton" class="secondary-button">Remove Logo</button>
+                </div>
+                <p id="logoMessage" class="form-help" aria-live="polite"></p>
+            </div>
+
+            <div class="form-card admin-management-shortcut" data-roles="super_admin">
+                <div>
+                    <p class="dashboard-label">ACCESS CONTROL</p>
+                    <h3>Administrator Management</h3>
+                    <p>Invite administrators, assign roles and manage access.</p>
+                </div>
+                <button type="button" class="primary-button" id="openAdminManagement">Manage Administrators</button>
+            </div>
+
+        </section>
+
+        <section id="admin-management" class="dashboard-section" data-roles="super_admin">
+            <div class="section-heading">
+                <div>
+                    <p class="dashboard-label">ACCESS CONTROL</p>
+                    <h2>Administrator Management</h2>
+                    <p>Only Super Admins can invite users or change administrator access.</p>
+                </div>
+                <button type="button" id="inviteAdminButton" class="primary-button">Invite Administrator</button>
+            </div>
+            <div id="adminManagementMessage" class="admin-inline-message" aria-live="polite"></div>
+            <h3 class="admin-list-heading">Administrators</h3>
+            <div id="administratorsList" class="admin-management-list" aria-live="polite">
+                <p class="empty-state">Loading administrators…</p>
+            </div>
+            <h3 class="admin-list-heading">Pending Invitations</h3>
+            <div id="pendingInvitationsList" class="admin-management-list" aria-live="polite">
+                <p class="empty-state">Loading invitations…</p>
+            </div>
+        </section>
+
+        <section id="announcements" class="dashboard-section" data-roles="super_admin,content_manager">
+            <div class="section-heading">
+                <div>
+                    <p class="dashboard-label">WEBSITE CONTENT</p>
+                    <h2>Announcements</h2>
+                </div>
+                <button type="button" id="addAnnouncementButton" class="primary-button">Add Announcement</button>
+            </div>
+            <div id="announcementForm" class="form-card" hidden>
+                <label for="announcementTitle">Title</label>
+                <input id="announcementTitle" type="text" maxlength="160" required>
+                <label for="announcementContent">Announcement</label>
+                <textarea id="announcementContent" rows="4"></textarea>
+                <label class="checkbox-label"><input id="announcementPublished" type="checkbox" checked> Publish announcement</label>
+                <div class="content-actions">
+                    <button id="saveAnnouncementButton" type="button" class="primary-button">Save Announcement</button>
+                    <button id="cancelAnnouncementButton" type="button" class="secondary-button">Cancel</button>
+                </div>
+            </div>
+            <div id="announcementsList" class="content-list"></div>
+        </section>
+
+        <!-- PROJECTS -->
+
+        <section id="projects" class="dashboard-section" data-roles="super_admin,admin,content_manager">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="dashboard-label">CONTENT</p>
+                    <h2>Projects</h2>
+                </div>
+
+                <button type="button" id="addProjectButton" class="primary-button">
+    + Add Project
+</button>
+
+            </div>
+<div id="projectForm" class="form-card" style="display: none; margin-bottom: 24px;">
+
+    <h3>Add New Project</h3>
+
+    <div class="form-grid">
+
+        <div>
+            <label>Project Title</label>
+            <input
+                id="projectTitle"
+                type="text"
+                placeholder="Enter project name"
+            >
+        </div>
+
+        <div>
+            <label>Category</label>
+            <input
+                id="projectCategory"
+                type="text"
+                placeholder="e.g. Sustainability"
+            >
+        </div>
+
+        <div>
+            <label>Hackathon / Competition</label>
+            <input
+                id="projectHackathon"
+                type="text"
+                placeholder="e.g. ISRO Bharatiya Antariksh Hackathon 2026"
+            >
+        </div>
+
+        <div>
+            <label>Status</label>
+
+            <select id="projectStatus">
+
+                <option value="completed">Completed</option>
+                <option value="ongoing">Ongoing</option>
+                <option value="upcoming">Upcoming</option>
+
+            </select>
+        </div>
+        <div>
+            <label>Submission Status</label>
+            <select id="projectSubmissionStatus">
+                <option value="approved">Approved</option>
+                <option value="pending">Pending</option>
+                <option value="rejected">Rejected</option>
+            </select>
+        </div>
+        <label class="checkbox-label"><input id="projectPublished" type="checkbox" checked> Published on website</label>
+
+        <div class="project-cover-upload">
+            <label for="projectCoverImage">Cover Image <span class="optional-label">(Optional)</span></label>
+            <input
+                id="projectCoverImage"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+            >
+            <p id="projectCoverImageStatus" class="form-help" aria-live="polite">
+                Choose a JPG, PNG, or WEBP image under 5 MB.
+            </p>
+            <div id="projectCoverImagePreview" class="project-cover-preview" hidden>
+                <img id="projectCoverPreviewImage" alt="Project cover preview">
+                <div class="project-cover-preview-actions">
+                    <span id="projectCoverPreviewLabel"></span>
+                    <button id="removeProjectCoverButton" type="button" class="secondary-button">Remove Image</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+<label>Description</label>
+
+<textarea
+    id="projectDescription"
+    rows="5"
+    placeholder="Describe the project..."
+></textarea>
+
+
+<!-- PROJECT / HACKATHON DATE -->
+
+<label>Project / Hackathon Date</label>
+
+<input
+    id="projectDate"
+    type="date"
+>
+
+
+<!-- PROBLEM STATEMENT -->
+
+<label>Problem Statement</label>
+
+<textarea
+    id="projectProblemStatement"
+    rows="5"
+    placeholder="What problem was this project or hackathon addressing?"
+></textarea>
+
+
+<!-- RESULT / ACHIEVEMENT -->
+
+<label>Result / Achievement</label>
+
+<textarea
+    id="projectResult"
+    rows="4"
+    placeholder="Enter the result, achievement, award, selection, or outcome..."
+></textarea>
+
+    <!-- PROJECT TEAM -->
+
+    <div class="project-team-admin">
+
+        <p class="dashboard-label">
+            PROJECT TEAM
+        </p>
+
+        <h3>Team Lead & Participating Members</h3>
+
+        <p class="form-help">
+            Add the students who participated in this specific project or hackathon.
+        </p>
+
+        <label>Team Lead</label>
+
+        <input
+            id="projectTeamLead"
+            type="text"
+            placeholder="Enter team lead name"
+        >
+
+        <div class="members-header">
+
+            <label>Participating Members</label>
+
+            <button
+                id="addProjectMemberButton"
+                type="button"
+                class="secondary-button"
+            >
+                + Add Member
+            </button>
+
+        </div>
+
+                <div id="projectMembersList"></div>
+
+    </div>
+
+
+    <!-- PROJECT / HACKATHON PHOTOS -->
+
+    <div class="project-photos-admin">
+
+        <p class="dashboard-label">
+            PROJECT PHOTOS
+        </p>
+
+        <h3>Project / Hackathon Photographs</h3>
+
+        <p class="form-help">
+            Upload photographs related to this specific project or hackathon.
+        </p>
+
+        <label for="projectPhotos">
+            Select Photographs
+        </label>
+
+        <input
+            id="projectPhotos"
+            type="file"
+            accept="image/*"
+            multiple
+        >
+
+        <p
+            id="projectPhotosStatus"
+            class="form-help"
+        >
+            No photographs selected.
+        </p>
+
+    </div>
+
+
+    <div style="margin-top: 20px; display: flex; gap: 12px;">
+
+        <button
+            id="saveProjectButton"
+            class="primary-button"
+        >
+            Save Project
+        </button>
+
+        <button
+            id="cancelProjectButton"
+            type="button"
+            class="secondary-button"
+        >
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="project-submission-admin" data-roles="super_admin,admin,content_manager">
+    <h3>Pending Student Submissions</h3>
+    <div id="projectSubmissionsList" class="content-list">
+        <div class="empty-state">Loading submissions…</div>
+    </div>
+</div>
+
+<div id="projectsList" class="content-list">
+
+    <div class="empty-state">
+        No projects added yet.
+    </div>
+
+</div>
+
+        </section>
+
+
+      <!-- TEAM -->
+
+<section id="team" class="dashboard-section" data-roles="super_admin,admin">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="dashboard-label">PEOPLE</p>
+            <h2>Team Members</h2>
+        </div>
+
+        <button type="button" id="addTeamMemberButton" class="primary-button">
+            + Add Member
+        </button>
+
+    </div>
+
+
+ <!-- ADD TEAM MEMBER FORM -->
+
+<div
+    id="teamMemberForm"
+    class="form-card"
+    style="display: none; margin-bottom: 24px;"
+>
+
+    <h3>Add New Team Member</h3>
+
+    <p class="form-help">
+        Add faculty mentors, student leaders and other club members.
+    </p>
+
+
+   
+
+
+    <!-- NAME + ROLE -->
+
+    <div class="form-grid">
+
+        <div>
+
+            <label>Name</label>
+
+            <input
+                id="memberName"
+                type="text"
+                placeholder="Enter full name"
+            >
+
+        </div>
+        <div style="margin-top: 16px;">
+
+    <label>Member Type</label>
+
+    <select id="memberType">
+        <option value="student">Student</option>
+        <option value="faculty">Faculty Mentor</option>
+        <option value="coordinator">Coordinator</option>
+        <option value="other">Other</option>
+    </select>
+
+</div>
+
+
+        <div>
+
+            <label>Role / Position</label>
+
+            <input
+                id="memberRole"
+                type="text"
+                placeholder="e.g. Faculty Mentor / Club Coordinator / Project Head"
+            >
+
+        </div>
+        <div>
+            <label>LinkedIn Profile URL</label>
+            <input id="memberLinkedIn" type="text" inputmode="url" autocomplete="url" placeholder="linkedin.com/in/username">
+        </div>
+
+    </div>
+
+
+    <!-- DEPARTMENT -->
+
+    <label>Department</label>
+
+    <input
+        id="memberDepartment"
+        type="text"
+        placeholder="e.g. Civil Engineering"
+    >
+
+
+    <!-- FACULTY DESIGNATION -->
+
+    <div id="facultyMemberFields">
+
+        <label>Designation</label>
+
+        <input
+            id="memberDesignation"
+            type="text"
+            placeholder="e.g. Assistant Professor"
+        >
+
+    </div>
+
+
+    <!-- STUDENT YEAR -->
+
+    <div
+        id="studentMemberFields"
+        style="display: none;"
+    >
+
+        <label>Year / Semester</label>
+
+        <input
+            id="memberYear"
+            type="text"
+            placeholder="e.g. 2nd Year / 4th Semester"
+        >
+
+    </div>
+
+
+    <!-- BIO -->
+
+    <label>Short Bio</label>
+
+    <textarea
+        id="memberBio"
+        rows="4"
+        placeholder="Short description about the member..."
+    ></textarea>
+
+    <label>Display Order</label>
+    <input id="memberDisplayOrder" type="number" min="0" value="0">
+
+    <label>
+        <input id="memberActive" type="checkbox" checked>
+        Active member
+    </label>
+
+
+    <!-- PHOTO -->
+
+  <label>Photo <span style="font-weight: normal; color: #94a3b8;">(Optional)</span></label>
+
+    <input
+        id="memberImage"
+        type="file"
+        accept="image/*"
+    >
+
+    <p
+        id="memberPhotoStatus"
+        class="form-help"
+    >
+        No photo selected. Photos are optional.
+    </p>
+
+    <label>
+        <input id="removeMemberPhoto" type="checkbox">
+        Remove existing photo when updating
+    </label>
+
+
+    <!-- BUTTONS -->
+
+    <div
+        style="
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+        "
+    >
+
+        <button
+            id="saveTeamMemberButton"
+            type="button"
+            class="primary-button"
+        >
+            Save Member
+        </button>
+
+
+        <button
+            id="cancelTeamMemberButton"
+            type="button"
+            class="secondary-button"
+        >
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- TEAM LIST -->
+
+<div id="teamList" class="content-list">
+
+    <div class="empty-state">
+        No team members added yet.
+    </div>
+
+</div>
+</section>
+<!-- ==========================================
+     EVENTS MANAGEMENT
+========================================== -->
+
+<section id="events" class="dashboard-section" data-roles="super_admin,admin">
+
+    <div class="section-header">
+        <div>
+            <p class="eyebrow">ACTIVITIES</p>
+            <h2>Events</h2>
+        </div>
+
+        <button type="button" id="addEventButton">
+            + Add Event
+        </button>
+    </div>
+
+    <!-- Add Event Form -->
+    <div id="eventForm" class="content-form" style="display: none;">
+
+        <h2>Add New Event</h2>
+
+        <label>Event Title</label>
+        <input
+            type="text"
+            id="eventTitle"
+            placeholder="Example: Civil Club Orientation"
+        >
+
+        <label>Event Type</label>
+        <input
+            type="text"
+            id="eventType"
+            placeholder="Workshop / Hackathon / Seminar"
+        >
+
+        <label>Description</label>
+        <textarea
+            id="eventDescription"
+            placeholder="Describe the event..."
+        ></textarea>
+
+        <label>Event Date</label>
+        <input
+            type="date"
+            id="eventDate"
+        >
+
+        <label>Location</label>
+        <input
+            type="text"
+            id="eventLocation"
+            placeholder="Example: NMIT Auditorium"
+        >
+        <label>Registration deadline</label>
+        <input type="datetime-local" id="eventRegistrationDeadline">
+        <label class="checkbox-label"><input type="checkbox" id="eventRegistrationOpen" checked> Registration open</label>
+
+        <label>Cover Image URL</label>
+        <input
+            type="text"
+            id="eventImage"
+            placeholder="Image URL — direct upload later"
+        >
+
+        <button type="button" id="saveEventButton">
+            Save Event
+        </button>
+
+        <button id="cancelEventButton">
+            Cancel
+        </button>
+
+    </div>
+
+    <!-- Events List -->
+    <div id="eventsList" class="content-list">
+        <div class="empty-state">
+            No events added yet.
+        </div>
+    </div>
+
+</section>
+
+
+    <!-- GALLERY -->
+
+<section id="gallery" class="dashboard-section" data-roles="super_admin,admin,content_manager">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="dashboard-label">MEDIA</p>
+            <h2>Gallery</h2>
+        </div>
+
+        <button
+            type="button"
+            id="uploadGalleryButton"
+            class="primary-button"
+        >
+            + Upload Photos
+        </button>
+
+        <input
+            type="file"
+            id="galleryFileInput"
+            accept="image/*"
+            multiple
+            style="display:none;"
+        >
+
+        <input id="newGalleryTitle" type="text" placeholder="Image title (optional)">
+        <input id="newGalleryEvent" type="text" placeholder="Event name (optional)">
+
+    </div>
+
+    <div id="galleryList" class="gallery-grid">
+
+        <div class="empty-state">
+            No photos uploaded yet.
+        </div>
+
+    </div>
+
+    <div id="galleryEditForm" class="form-card" style="display: none; margin-top: 24px;">
+        <h3>Edit Gallery Item</h3>
+        <label>Title</label>
+        <input id="galleryTitle" type="text">
+        <label>Event Name</label>
+        <input id="galleryEvent" type="text">
+        <label>Replace Image (optional)</label>
+        <input id="galleryEditImage" type="file" accept="image/*">
+        <div style="margin-top: 20px; display: flex; gap: 12px;">
+            <button id="saveGalleryEditButton" type="button" class="primary-button">Update Gallery Item</button>
+            <button id="cancelGalleryEditButton" type="button" class="secondary-button">Cancel</button>
+        </div>
+    </div>
+
+</section>
+
+
+        <!-- ACHIEVEMENTS -->
+
+<section id="achievements" class="dashboard-section" data-roles="super_admin">
+
+    <div class="section-heading">
+
+        <div>
+            <p class="dashboard-label">RECOGNITION</p>
+            <h2>Achievements</h2>
+        </div>
+
+        <button type="button" id="addAchievementButton" class="primary-button">
+            + Add Achievement
+        </button>
+
+    </div>
+
+    <div id="achievementForm" class="form-card achievement-form" style="display: none;">
+        <h3>Add New Achievement</h3>
+        <div class="form-grid">
+            <div>
+                <label for="achievementTitle">Achievement title</label>
+                <input id="achievementTitle" type="text" maxlength="180" required>
+            </div>
+            <div>
+                <label for="achievementCategory">Category</label>
+                <select id="achievementCategory">
+                    <option value="">Select category</option>
+                    <option>Hackathon Achievements</option>
+                    <option>Technical Competitions</option>
+                    <option>Academic Achievements</option>
+                    <option>Research and Publications</option>
+                    <option>Innovation and Startups</option>
+                    <option>Club Achievements</option>
+                    <option>Awards and Recognitions</option>
+                </select>
+            </div>
+            <div>
+                <label for="achievementEventName">Event or competition</label>
+                <input id="achievementEventName" type="text" maxlength="200">
+            </div>
+            <div>
+                <label for="achievementAward">Award or recognition</label>
+                <input id="achievementAward" type="text" maxlength="200">
+            </div>
+            <div>
+                <label for="achievementYear">Year</label>
+                <input id="achievementYear" type="number" min="1900" max="2200" inputmode="numeric">
+            </div>
+            <div>
+                <label for="achievementDate">Achievement date <span class="optional-label">(Optional)</span></label>
+                <input id="achievementDate" type="date">
+            </div>
+            <div>
+                <label for="achievementStudents">Student name(s)</label>
+                <input id="achievementStudents" type="text" maxlength="500">
+            </div>
+            <div>
+                <label for="achievementTeam">Team name</label>
+                <input id="achievementTeam" type="text" maxlength="200">
+            </div>
+        </div>
+        <label for="achievementDescription">Description</label>
+        <textarea id="achievementDescription" rows="4" maxlength="5000"></textarea>
+        <div class="form-grid achievement-upload-grid">
+            <div>
+                <label for="achievementImage">Achievement cover photograph</label>
+                <input id="achievementImage" type="file" accept="image/*">
+            </div>
+            <div>
+                <label for="achievementPhotos">Additional photographs</label>
+                <input id="achievementPhotos" type="file" accept="image/*" multiple>
+            </div>
+            <div>
+                <label for="achievementCertificate">Certificate <span class="optional-label">(Optional)</span></label>
+                <input id="achievementCertificate" type="file" accept="image/*,.pdf,application/pdf">
+            </div>
+            <div>
+                <label for="achievementPoster">Poster <span class="optional-label">(Optional)</span></label>
+                <input id="achievementPoster" type="file" accept="image/*,.pdf,application/pdf">
+            </div>
+        </div>
+        <div id="achievementCurrentAssets" class="achievement-current-assets" hidden></div>
+        <label class="checkbox-label"><input id="achievementPublished" type="checkbox" checked> Publish on website (leave unchecked to save as a draft)</label>
+        <label class="checkbox-label"><input id="achievementFeatured" type="checkbox"> Feature in homepage preview</label>
+        <label class="checkbox-label"><input id="removeAchievementImage" type="checkbox"> Remove existing cover photograph</label>
+        <div class="content-actions">
+            <button type="button" id="saveAchievementButton" class="primary-button">Save Achievement</button>
+            <button type="button" id="cancelAchievementButton" class="secondary-button">Cancel</button>
+        </div>
+    </div>
+
+    <div class="achievement-admin-controls" aria-label="Manage achievement filters">
+        <label>Search achievements
+            <input id="achievementAdminSearch" type="search" placeholder="Search title, event, award or team">
+        </label>
+        <label>Publication status
+            <select id="achievementAdminStatus">
+                <option value="">All statuses</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+            </select>
+        </label>
+    </div>
+
+    <div id="achievementsList" class="content-list">
+
+        <div class="empty-state">
+            No achievements added yet.
+        </div>
+
+    </div>
+
+</section>
+    <div id="inviteAdminModal" class="admin-modal" hidden>
+        <div class="admin-modal-backdrop" data-close-admin-modal></div>
+        <section class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="inviteAdminTitle">
+            <button type="button" class="admin-modal-close" data-close-admin-modal aria-label="Close dialog">×</button>
+            <p class="dashboard-label">ADMIN ACCESS</p>
+            <h2 id="inviteAdminTitle">Invite Administrator</h2>
+            <p class="form-help">An invitation email will be sent securely through Supabase Auth.</p>
+            <form id="inviteAdminForm">
+                <label for="inviteAdminName">Full name</label>
+                <input id="inviteAdminName" name="full_name" type="text" maxlength="120" required>
+                <label for="inviteAdminEmail">Email address</label>
+                <input id="inviteAdminEmail" name="email" type="email" maxlength="254" required>
+                <label for="inviteAdminRole">Administrator role</label>
+                <select id="inviteAdminRole" name="role" required>
+                    <option value="super_admin">Super Admin</option>
+                    <option value="admin">Admin</option>
+                    <option value="content_manager">Content Manager</option>
+                </select>
+                <p id="inviteAdminError" class="error-message" aria-live="polite"></p>
+                <div class="content-actions">
+                    <button id="sendAdminInviteButton" type="submit" class="primary-button">Send Invitation</button>
+                    <button type="button" class="secondary-button" data-close-admin-modal>Cancel</button>
+                </div>
+            </form>
+        </section>
+    </div>
+    </main>
+
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Admin JavaScript -->
+    <script src="admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civil Club | Website Settings</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <style>
+        .settings-page {
+            padding: 40px;
+            max-width: 1000px;
+        }
+
+        .settings-header {
+            margin-bottom: 30px;
+        }
+
+        .settings-header h1 {
+            margin-bottom: 8px;
+        }
+
+        .settings-header p {
+            color: var(--muted);
+        }
+
+        .settings-card {
+            background: var(--white);
+            border: 1px solid var(--silver);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .settings-card h2 {
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 15px;
+            border-radius: 9px;
+            border: 1px solid var(--silver);
+            background: var(--white);
+            color: var(--charcoal);
+            font-size: 15px;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .save-btn {
+            background: var(--gold);
+            color: var(--charcoal);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .save-btn:hover {
+            opacity: 0.9;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 800px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .settings-page {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="settings-page">
+
+        <div class="settings-header">
+            <h1>Website Settings</h1>
+            <p>Manage the content displayed on the Civil Club website.</p>
+        </div>
+
+        <!-- CLUB INFORMATION -->
+        <div class="settings-card">
+
+            <h2>Club Information</h2>
+
+            <div class="form-group">
+                <label>Club Name</label>
+                <input type="text" id="club_name">
+            </div>
+
+            <div class="form-group">
+                <label>Institution</label>
+                <input type="text" id="institution">
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+                <input type="text" id="department">
+            </div>
+
+            <div class="form-group">
+                <label>Tagline</label>
+                <input type="text" id="tagline">
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="description"></textarea>
+            </div>
+
+        </div>
+
+
+        <!-- WEBSITE STATISTICS -->
+        <div class="settings-card">
+
+            <h2>Website Statistics</h2>
+
+            <div class="stats-grid">
+
+                <div class="form-group">
+                    <label>Members</label>
+                    <input type="number" id="members_count">
+                </div>
+
+                <div class="form-group">
+                    <label>Projects</label>
+                    <input type="number" id="projects_count">
+                </div>
+
+                <div class="form-group">
+                    <label>Hackathons</label>
+                    <input type="number" id="hackathons_count">
+                </div>
+
+                <div class="form-group">
+                    <label>Events</label>
+                    <input type="number" id="events_count">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SAVE -->
+        <div class="settings-card">
+
+            <button class="save-btn" onclick="saveSettings()">
+                Save Changes
+            </button>
+
+            <div id="message" class="message"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+
+        // We will connect your Supabase project here
+        const SUPABASE_URL = "https://glndtqrdalbsggzszfcv.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_Td0EeZNm8bY8fFmubDrKAQ_3DAvzR_a";
+
+        const supabaseClient =
+            supabase.createClient(
+                SUPABASE_URL,
+                SUPABASE_KEY
+            );
+
+
+        // LOAD SETTINGS
+        async function loadSettings() {
+
+            const { data, error } = await supabaseClient
+                .from("club_settings")
+                .select("*")
+                .limit(1)
+                .single();
+
+            if (error) {
+                console.error(error);
+                document.getElementById("message").textContent =
+                    "Could not load settings.";
+                return;
+            }
+
+            document.getElementById("club_name").value =
+                data.club_name || "";
+
+            document.getElementById("institution").value =
+                data.institution || "";
+
+            document.getElementById("department").value =
+                data.department || "";
+
+            document.getElementById("tagline").value =
+                data.tagline || "";
+
+            document.getElementById("description").value =
+                data.description || "";
+
+            document.getElementById("members_count").value =
+                data.members_count || 0;
+
+            document.getElementById("projects_count").value =
+                data.projects_count || 0;
+
+            document.getElementById("hackathons_count").value =
+                data.hackathons_count || 0;
+
+            document.getElementById("events_count").value =
+                data.events_count || 0;
+
+            window.settingsId = data.id;
+        }
+
+
+        // SAVE SETTINGS
+        async function saveSettings() {
+
+            const updatedSettings = {
+
+                club_name:
+                    document.getElementById("club_name").value,
+
+                institution:
+                    document.getElementById("institution").value,
+
+                department:
+                    document.getElementById("department").value,
+
+                tagline:
+                    document.getElementById("tagline").value,
+
+                description:
+                    document.getElementById("description").value,
+
+                members_count:
+                    Number(document.getElementById("members_count").value),
+
+                projects_count:
+                    Number(document.getElementById("projects_count").value),
+
+                hackathons_count:
+                    Number(document.getElementById("hackathons_count").value),
+
+                events_count:
+                    Number(document.getElementById("events_count").value)
+            };
+
+
+            const { error } = await supabaseClient
+                .from("club_settings")
+                .update(updatedSettings)
+                .eq("id", window.settingsId);
+
+
+            if (error) {
+
+                console.error(error);
+
+                document.getElementById("message").textContent =
+                    "❌ Failed to save changes.";
+
+                return;
+            }
+
+
+            document.getElementById("message").textContent =
+                "✅ Settings saved successfully!";
+        }
+
+
+        loadSettings();
+
+    </script>
+
+</body>
+</html>
