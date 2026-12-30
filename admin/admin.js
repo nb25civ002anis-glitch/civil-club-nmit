@@ -37,6 +37,26 @@ async function callAdminManagement(body) {
     return data;
 }
 
+async function callProjectNotifications(body) {
+    const { data, error } = await supabaseClient.functions.invoke("project-notifications", { body });
+    if (error) throw new Error(error.message);
+    if (data?.error) throw new Error(data.error);
+    return data;
+}
+
+async function dispatchProjectNotifications() {
+    const totals = { accepted: 0, failed: 0, processed: 0, moreQueued: false };
+    for (let batch = 0; batch < 10; batch++) {
+        const result = await callProjectNotifications({ action: "dispatch" });
+        totals.accepted += result.accepted;
+        totals.failed += result.failed;
+        totals.processed += result.processed;
+        if (!result.moreQueued) return totals;
+    }
+    totals.moreQueued = true;
+    return totals;
+}
+
 function message(text, error = false) {
     const old = byId("adminMessage");
     if (old) old.remove();
@@ -151,6 +171,8 @@ function resetForm(form, heading, button, text) {
     delete form.dataset.existingImages;
     delete form.dataset.existingCertificate;
     delete form.dataset.existingPoster;
+    delete form.dataset.existingPublished;
+    delete form.dataset.originalActive;
     const title = form.querySelector("h2, h3");
     if (title) title.textContent = heading;
     if (button) button.textContent = text;
@@ -211,7 +233,7 @@ if (loginForm) loginForm.addEventListener("submit", async event => {
 
 const navItems = document.querySelectorAll(".nav-item");
 const sections = document.querySelectorAll(".dashboard-section");
-const titles = { overview: "Dashboard", settings: "Website Settings", "admin-management": "Administrator Management", projects: "Projects", events: "Events", team: "Team Members", gallery: "Gallery", achievements: "Achievements", announcements: "Announcements" };
+const titles = { overview: "Dashboard", settings: "Website Settings", "admin-management": "Administrator Management", projects: "Projects", events: "Events", team: "Team Members", notifications: "Notification History", gallery: "Gallery", achievements: "Achievements", announcements: "Announcements" };
 function showSection(name) {
     const target = byId(name);
     const permittedRoles = target?.dataset.roles?.split(",") || [];
@@ -222,6 +244,7 @@ function showSection(name) {
     sections.forEach(section => section.classList.toggle("active-section", section.id === name));
     navItems.forEach(item => item.classList.toggle("active", item.dataset.section === name));
     if (byId("pageTitle")) byId("pageTitle").textContent = titles[name] || "Dashboard";
+    if (name === "notifications") loadNotificationHistory();
 }
 navItems.forEach(item => item.addEventListener("click", () => showSection(item.dataset.section)));
 document.querySelectorAll(".action-grid button").forEach(item => item.addEventListener("click", () => showSection(item.dataset.section)));
@@ -469,16 +492,45 @@ byId("removeProjectCoverButton")?.addEventListener("click", () => {
     }
 });
 
-byId("addProjectMemberButton")?.addEventListener("click", () => {
+function addProjectMemberRow(member = {}) {
     const row = document.createElement("div");
     row.className = "project-member-row";
-    row.innerHTML = `<input class="project-member-name" type="text" placeholder="Enter member name"><input class="project-member-role" type="text" placeholder="Role (optional)"><button type="button" class="remove-project-member">Remove</button>`;
+    const name = document.createElement("input");
+    name.className = "project-member-name";
+    name.type = "text";
+    name.maxLength = 160;
+    name.placeholder = "Enter member name";
+    name.value = member.recipient_name || member.member_name || "";
+    name.readOnly = member.read_only === true;
+    const role = document.createElement("input");
+    role.className = "project-member-role";
+    role.type = "text";
+    role.maxLength = 120;
+    role.placeholder = "Role (optional)";
+    role.value = member.member_role || "";
+    role.readOnly = member.read_only === true;
+    const email = document.createElement("input");
+    email.className = "project-member-email";
+    email.type = "email";
+    email.maxLength = 254;
+    email.autocomplete = "email";
+    email.placeholder = "Private email address";
+    email.value = member.recipient_email || "";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-project-member";
+    remove.textContent = "Remove";
+    row.append(name, role, email, remove);
     byId("projectMembersList").appendChild(row);
-});
+}
+byId("addProjectMemberButton")?.addEventListener("click", () => addProjectMemberRow());
 document.addEventListener("click", event => event.target.closest(".remove-project-member")?.closest(".project-member-row")?.remove());
 byId("addProjectButton")?.addEventListener("click", () => {
     projectId = "";
     resetForm(projectForm, "Add New Project", byId("saveProjectButton"), "Save Project");
+    byId("projectTeamLead").readOnly = false;
+    byId("projectMembersList").replaceChildren();
+    projectForm.dataset.existingPublished = "false";
     resetProjectCoverControls();
     projectForm.style.display = "block";
     projectForm.scrollIntoView({ behavior: "smooth" });
@@ -486,6 +538,8 @@ byId("addProjectButton")?.addEventListener("click", () => {
 byId("cancelProjectButton")?.addEventListener("click", () => {
     resetForm(projectForm, "Add New Project", byId("saveProjectButton"), "Save Project");
     projectId = "";
+    byId("projectTeamLead").readOnly = false;
+    byId("projectMembersList").replaceChildren();
     resetProjectCoverControls();
 });
 async function loadProjects() {
@@ -493,22 +547,92 @@ async function loadProjects() {
     const { data, error } = await supabaseClient.from("projects").select("*").order("created_at", { ascending: false });
     if (error) return list.innerHTML = `<div class="empty-state">${esc(error.message)}</div>`;
     if (!data?.length) return list.innerHTML = `<div class="empty-state">No projects added yet.</div>`;
-    list.innerHTML = data.map(item => `<article class="content-card">${item.cover_image_url ? `<img class="admin-content-image" src="${esc(item.cover_image_url)}" alt="${esc(item.title)}">` : ""}<div><span class="dashboard-label">${esc(item.category || "Project")}</span><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p><p><strong>Status:</strong> ${esc(item.status || "completed")} · <strong>Review:</strong> ${esc(item.submission_status || "approved")} · ${item.published ? "Published" : "Unpublished"}</p><div class="content-actions"><button type="button" class="approve-project" data-id="${item.id}">Approve</button><button type="button" class="reject-project" data-id="${item.id}">Reject</button></div></div>${buttons(item.id, "edit-project", "delete-project")}</article>`).join("");
+    list.innerHTML = data.map(item => `
+        <article class="content-card">
+            ${item.cover_image_url ? `<img class="admin-content-image" src="${esc(item.cover_image_url)}" alt="${esc(item.title)}">` : ""}
+            <div>
+                <span class="dashboard-label">${esc(item.category || "Project")}</span>
+                <h3>${esc(item.title)}</h3>
+                <p>${esc(item.description)}</p>
+                <p><strong>Status:</strong> ${esc(item.status || "completed")} · <strong>Review:</strong> ${esc(item.submission_status || "approved")} · ${item.published ? "Published" : "Unpublished"}</p>
+                <div class="content-actions">
+                    <button type="button" class="approve-project" data-id="${esc(item.id)}">Approve</button>
+                    <button type="button" class="reject-project" data-id="${esc(item.id)}">Reject</button>
+                    <button type="button" class="toggle-project-publication" data-id="${esc(item.id)}" data-published="${item.published === true}">${item.published ? "Unpublish" : "Publish"}</button>
+                </div>
+            </div>
+            ${buttons(item.id, "edit-project", "delete-project")}
+        </article>
+    `).join("");
 }
 async function editProject(id) {
     const { data, error } = await supabaseClient.from("projects").select("*").eq("id", id).single();
     if (error) return message(error.message, true);
+    let teamResult;
+    let notificationContacts;
+    try {
+        [teamResult, notificationContacts] = await Promise.all([
+            supabaseClient.from("project_team_members")
+                .select("member_name,member_role,is_lead,display_order")
+                .eq("project_id", id)
+                .order("display_order", { ascending: true }),
+            callProjectNotifications({ action: "get-project-recipients", project_id: Number(id) })
+        ]);
+    } catch (error) {
+        return message(error.message, true);
+    }
+    const { data: projectTeam, error: teamError } = teamResult;
+    if (teamError) return message(teamError.message, true);
     projectId = id;
     const values = { projectTitle: data.title, projectCategory: data.category, projectHackathon: data.hackathon, projectStatus: data.status, projectDescription: data.description, projectDate: data.project_date, projectProblemStatement: data.problem_statement, projectResult: data.result };
     Object.entries(values).forEach(([key, value]) => { if (byId(key)) byId(key).value = value || ""; });
     if (byId("projectSubmissionStatus")) byId("projectSubmissionStatus").value = data.submission_status || "approved";
     if (byId("projectPublished")) byId("projectPublished").checked = data.published !== false;
+    projectForm.dataset.existingPublished = String(data.published === true);
+    const privateRecipients = notificationContacts.recipients || [];
+    const recipientByName = new Map(privateRecipients.map(recipient => [recipient.recipient_name.toLocaleLowerCase(), recipient]));
+    const lead = privateRecipients.find(recipient => recipient.is_lead) ||
+        (projectTeam || []).find(member => member.is_lead);
+    byId("projectTeamLead").value = lead?.recipient_name || lead?.member_name || "";
+    byId("projectTeamLead").readOnly = true;
+    byId("projectTeamLeadEmail").value = lead?.recipient_email || "";
+    const teamRows = (projectTeam || []).filter(member => !member.is_lead);
+    byId("projectMembersList").replaceChildren();
+    for (const member of teamRows) {
+        const contact = recipientByName.get(String(member.member_name || "").toLocaleLowerCase());
+        addProjectMemberRow({ ...member, recipient_email: contact?.recipient_email || "", read_only: true });
+    }
+    if (!teamRows.length) {
+        privateRecipients.filter(recipient => !recipient.is_lead)
+            .forEach(recipient => addProjectMemberRow({ ...recipient, read_only: true }));
+    }
     resetProjectCoverControls(data.cover_image_url || "");
     projectForm.style.display = "block"; byId("saveProjectButton").textContent = "Update Project"; projectForm.scrollIntoView({ behavior: "smooth" });
 }
 byId("saveProjectButton")?.addEventListener("click", async () => {
     const saveButton = byId("saveProjectButton");
     const isNewProject = !projectId;
+    const projectIdBeforeSave = projectId;
+    const wasPublished = projectForm.dataset.existingPublished === "true";
+    const requestedPublished = byId("projectPublished")?.checked !== false;
+    const leadName = byId("projectTeamLead").value.trim();
+    const leadEmail = byId("projectTeamLeadEmail").value.trim().toLowerCase();
+    const teamRows = [...document.querySelectorAll(".project-member-row")].map((row, index) => ({
+        recipient_name: row.querySelector(".project-member-name")?.value.trim() || "",
+        member_role: row.querySelector(".project-member-role")?.value.trim() || null,
+        recipient_email: row.querySelector(".project-member-email")?.value.trim().toLowerCase() || "",
+        is_lead: false,
+        display_order: index + 1
+    })).filter(member => member.recipient_name);
+    const recipients = [];
+    if (leadName && leadEmail) recipients.push({
+        recipient_name: leadName,
+        recipient_email: leadEmail,
+        member_role: "Team Lead",
+        is_lead: true,
+        display_order: 0
+    });
+    recipients.push(...teamRows.filter(member => member.recipient_email));
     const existingCoverUrl = projectForm.dataset.existingCoverImage || "";
     const selectedCover = projectCoverInput?.files[0] || null;
     const removeCover = projectForm.dataset.removeCoverImage === "true";
@@ -522,12 +646,23 @@ byId("saveProjectButton")?.addEventListener("click", async () => {
         problem_statement: byId("projectProblemStatement").value.trim() || null,
         result: byId("projectResult").value.trim() || null,
         submission_status: byId("projectSubmissionStatus")?.value || "approved",
-        published: byId("projectPublished")?.checked !== false,
+        published: !isNewProject && wasPublished && requestedPublished,
         cover_image_url: removeCover ? null : existingCoverUrl || null
     };
 
     if (!record.title || !record.category || !record.description) {
         return message("Project title, category and description are required.", true);
+    }
+    if (requestedPublished && record.submission_status !== "approved") {
+        return message("Approve the project before publishing it.", true);
+    }
+    if (requestedPublished && !wasPublished) {
+        const namedMembers = [...(leadName ? [{ name: leadName, email: leadEmail }] : []),
+            ...teamRows.map(member => ({ name: member.recipient_name, email: member.recipient_email }))];
+        if (!namedMembers.length || namedMembers.some(member =>
+            !member.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(member.email))) {
+            return message("Enter a valid email address for every team member before publishing.", true);
+        }
     }
 
     if (selectedCover) {
@@ -562,22 +697,49 @@ byId("saveProjectButton")?.addEventListener("click", async () => {
         const { data: savedProject, error } = await request;
         if (error) throw new Error(`Project could not be saved: ${error.message}`);
         projectSaved = true;
+        const savedProjectId = isNewProject ? savedProject?.id : projectIdBeforeSave;
+        if (!savedProjectId) throw new Error("Project was saved but its ID could not be determined.");
+        if (isNewProject) {
+            projectId = String(savedProjectId);
+            projectForm.dataset.existingPublished = "false";
+            saveButton.textContent = "Update Project";
+        }
 
-        if (isNewProject && savedProject?.id) {
+        if (isNewProject) {
             const projectPhotos = byId("projectPhotos")?.files || [];
             for (const file of projectPhotos) {
-                const imageUrl = await uploadFile("project-photos", file, savedProject.id);
-                const { error: photoError } = await supabaseClient.from("project_gallery").insert({ project_id: savedProject.id, image_url: imageUrl, display_order: 0 });
-                if (photoError) return message(photoError.message, true);
+                const imageUrl = await uploadFile("project-photos", file, savedProjectId);
+                const { error: photoError } = await supabaseClient.from("project_gallery").insert({ project_id: savedProjectId, image_url: imageUrl, display_order: 0 });
+                if (photoError) throw photoError;
             }
-            const lead = byId("projectTeamLead")?.value.trim();
-            const members = [...document.querySelectorAll(".project-member-row")].map(row => ({ member_name: row.querySelector(".project-member-name")?.value.trim(), member_role: row.querySelector(".project-member-role")?.value.trim() || null })).filter(item => item.member_name);
-            const team = lead ? [{ project_id: savedProject.id, member_name: lead, member_role: "Team Lead", is_lead: true, display_order: 0 }] : [];
-            team.push(...members.map((item, index) => ({ project_id: savedProject.id, ...item, is_lead: false, display_order: index + 1 })));
+            const team = leadName ? [{ project_id: savedProjectId, member_name: leadName, member_role: "Team Lead", is_lead: true, display_order: 0 }] : [];
+            team.push(...teamRows.map((item, index) => ({
+                project_id: savedProjectId,
+                member_name: item.recipient_name,
+                member_role: item.member_role,
+                is_lead: false,
+                display_order: index + 1
+            })));
             if (team.length) {
                 const { error: teamError } = await supabaseClient.from("project_team_members").insert(team);
-                if (teamError) return message(teamError.message, true);
+                if (teamError) throw teamError;
             }
+        }
+
+        await callProjectNotifications({
+            action: "save-project-recipients",
+            project_id: Number(savedProjectId),
+            recipients
+        });
+        if (requestedPublished && !wasPublished) {
+            const { data: publishedProject, error: publishError } = await supabaseClient.from("projects")
+                .update({ published: true })
+                .eq("id", savedProjectId)
+                .eq("submission_status", "approved")
+                .select("id")
+                .maybeSingle();
+            if (publishError) throw publishError;
+            if (!publishedProject) throw new Error("Project was saved but could not be published. Confirm it is approved.");
         }
 
         let cleanupWarning = "";
@@ -591,8 +753,20 @@ byId("saveProjectButton")?.addEventListener("click", async () => {
 
         resetForm(projectForm, "Add New Project", saveButton, "Save Project");
         projectId = "";
+        byId("projectTeamLead").readOnly = false;
+        byId("projectMembersList").replaceChildren();
+        projectForm.dataset.existingPublished = "false";
         resetProjectCoverControls();
-        message(`Project saved successfully.${cleanupWarning}`, Boolean(cleanupWarning));
+        if (requestedPublished && !wasPublished) {
+            try {
+                const delivery = await dispatchProjectNotifications();
+                message(`Project saved and published. ${delivery.accepted} notification(s) accepted by Resend; ${delivery.failed} failed.${delivery.moreQueued ? " More notifications remain queued." : ""}${cleanupWarning}`, Boolean(delivery.failed || delivery.moreQueued || cleanupWarning));
+            } catch (error) {
+                message(`Project was published, but email dispatch could not run. Notifications remain queued. ${error.message}${cleanupWarning}`, true);
+            }
+        } else {
+            message(`Project saved successfully.${cleanupWarning}`, Boolean(cleanupWarning));
+        }
         await loadProjects();
         await loadStats();
     } catch (error) {
@@ -667,8 +841,18 @@ byId("saveEventButton")?.addEventListener("click", async () => {
 
 // TEAM MEMBERS
 const teamForm = byId("teamMemberForm"); let memberId = "";
-byId("addTeamMemberButton")?.addEventListener("click", () => { teamForm.style.display = "block"; teamForm.scrollIntoView({ behavior: "smooth" }); });
-byId("cancelTeamMemberButton")?.addEventListener("click", () => resetForm(teamForm, "Add New Team Member", byId("saveTeamMemberButton"), "Save Member"));
+byId("addTeamMemberButton")?.addEventListener("click", () => {
+    memberId = "";
+    resetForm(teamForm, "Add New Team Member", byId("saveTeamMemberButton"), "Save Member");
+    byId("memberEmail").value = "";
+    teamForm.dataset.originalActive = "false";
+    teamForm.style.display = "block";
+    teamForm.scrollIntoView({ behavior: "smooth" });
+});
+byId("cancelTeamMemberButton")?.addEventListener("click", () => {
+    memberId = "";
+    resetForm(teamForm, "Add New Team Member", byId("saveTeamMemberButton"), "Save Member");
+});
 async function loadTeamMembers() {
     const list = byId("teamList"); if (!list) return;
     const { data, error } = await supabaseClient.from("team_members").select("*").order("display_order").order("created_at");
@@ -678,7 +862,13 @@ async function loadTeamMembers() {
 }
 async function editMember(id) {
     const { data, error } = await supabaseClient.from("team_members").select("*").eq("id", id).single(); if (error) return message(error.message, true);
-    memberId = id; teamForm.dataset.existingPhoto = data.photo_url || ""; byId("memberName").value = data.name || ""; byId("memberType").value = data.member_type || "student"; byId("memberRole").value = data.role || ""; byId("memberDepartment").value = data.branch || ""; byId("memberBio").value = data.bio || ""; byId("memberDisplayOrder").value = data.display_order || 0; byId("memberActive").checked = data.is_active !== false;
+    let contact;
+    try {
+        contact = await callProjectNotifications({ action: "get-member-contact", member_id: Number(id) });
+    } catch (error) {
+        return message(error.message, true);
+    }
+    memberId = id; teamForm.dataset.existingPhoto = data.photo_url || ""; teamForm.dataset.originalActive = String(data.is_active !== false); byId("memberName").value = data.name || ""; byId("memberEmail").value = contact.email || ""; byId("memberType").value = data.member_type || "student"; byId("memberRole").value = data.role || ""; byId("memberDepartment").value = data.branch || ""; byId("memberBio").value = data.bio || ""; byId("memberDisplayOrder").value = data.display_order || 0; byId("memberActive").checked = data.is_active !== false;
     if (byId("memberLinkedIn")) byId("memberLinkedIn").value = data.linkedin_url || "";
     if (byId("memberDesignation")) byId("memberDesignation").value = data.designation || "";
     if (byId("memberYear")) byId("memberYear").value = data.year || "";
@@ -686,6 +876,8 @@ async function editMember(id) {
 }
 byId("saveTeamMemberButton")?.addEventListener("click", async () => {
     const input = byId("memberImage");
+    const wasNewMember = !memberId;
+    const email = byId("memberEmail").value.trim().toLowerCase();
     const linkedinInput = byId("memberLinkedIn")?.value.trim() || "";
     const linkedinUrl = normalizeLinkedInUrl(linkedinInput);
     if (linkedinInput && !linkedinUrl) {
@@ -693,15 +885,78 @@ byId("saveTeamMemberButton")?.addEventListener("click", async () => {
     }
     const record = { name: byId("memberName").value.trim(), member_type: byId("memberType").value, role: byId("memberRole").value.trim() || null, branch: byId("memberDepartment").value.trim() || "Civil Engineering", bio: byId("memberBio").value.trim() || null, display_order: Number(byId("memberDisplayOrder").value) || 0, is_active: byId("memberActive").checked, linkedin_url: linkedinUrl, designation: byId("memberDesignation")?.value.trim() || null, year: byId("memberYear")?.value.trim() || null };
     if (!record.name) return message("Member name is required.", true);
+    const isStudent = record.member_type.toLowerCase() === "student";
+    const wasActive = teamForm.dataset.originalActive === "true";
+    if (isStudent && email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return message("Enter a valid student email address.", true);
+    }
+    if (isStudent && record.is_active && !email && (!memberId || !wasActive)) {
+        return message("Enter a student email address before activating this member.", true);
+    }
+    const saveButton = byId("saveTeamMemberButton");
+    saveButton.disabled = true;
     try {
         if (input?.files[0]) record.photo_url = await uploadFile("team-photos", input.files[0], "members");
         else if (byId("removeMemberPhoto")?.checked) record.photo_url = null;
         else if (memberId) record.photo_url = teamForm.dataset.existingPhoto || null;
         else record.photo_url = null;
-        const request = memberId ? supabaseClient.from("team_members").update(record).eq("id", memberId) : supabaseClient.from("team_members").insert(record);
-        const { error } = await request; if (error) throw error;
-        message(memberId ? "Team member updated." : "Team member added."); resetForm(teamForm, "Add New Team Member", byId("saveTeamMemberButton"), "Save Member"); memberId = ""; await loadTeamMembers(); await loadStats();
-    } catch (error) { message(error.message, true); }
+        let savedMemberId = memberId;
+        if (memberId) {
+            if (isStudent && email) {
+                await callProjectNotifications({
+                    action: "save-member-contact",
+                    member_id: Number(memberId),
+                    email,
+                    member_type: record.member_type,
+                    is_active: record.is_active
+                });
+            }
+            const { error } = await supabaseClient.from("team_members").update(record).eq("id", memberId);
+            if (error) throw error;
+            if (!isStudent) {
+                await callProjectNotifications({ action: "save-member-contact", member_id: Number(memberId), email: "" });
+            }
+        } else {
+            const insertRecord = { ...record, is_active: isStudent ? false : record.is_active };
+            const { data, error } = await supabaseClient.from("team_members")
+                .insert(insertRecord)
+                .select("id")
+                .single();
+            if (error) throw error;
+            savedMemberId = String(data.id);
+            memberId = savedMemberId;
+            teamForm.dataset.originalActive = "false";
+            byId("saveTeamMemberButton").textContent = "Update Member";
+            if (isStudent && email) {
+                await callProjectNotifications({
+                    action: "save-member-contact",
+                    member_id: Number(savedMemberId),
+                    email,
+                    member_type: record.member_type,
+                    is_active: false
+                });
+            }
+            if (isStudent && record.is_active) {
+                const { error: activateError } = await supabaseClient.from("team_members")
+                    .update({ is_active: true })
+                    .eq("id", savedMemberId);
+                if (activateError) throw activateError;
+            }
+        }
+        resetForm(teamForm, "Add New Team Member", saveButton, "Save Member");
+        memberId = "";
+        const status = isStudent && record.is_active
+            ? await dispatchProjectNotifications().then(result =>
+                ` Member welcome: ${result.accepted} accepted by Resend, ${result.failed} failed.${result.moreQueued ? " More notifications remain queued." : ""}`)
+                .catch(error => ` Member saved, but dispatch could not run; notification remains queued. ${error.message}`)
+            : "";
+        message(`${wasNewMember ? "Team member added." : "Team member updated."}${status}`);
+        await loadTeamMembers(); await loadStats();
+    } catch (error) {
+        message(error.message, true);
+    } finally {
+        saveButton.disabled = false;
+    }
 });
 
 // GALLERY
@@ -896,20 +1151,65 @@ async function toggleAchievementPublished(id, currentlyPublished) {
 
 async function reviewProject(id, status) {
     const { error } = await supabaseClient.from("projects")
-        .update({ submission_status: status, published: status === "approved" })
+        .update({ submission_status: status, published: false })
         .eq("id", id);
     if (error) return message(error.message, true);
-    message(status === "approved" ? "Project approved and published." : "Project rejected.");
+    message(status === "approved" ? "Project approved. Publish it separately when ready." : "Project rejected.");
     await loadProjects();
     await loadStats();
+}
+
+async function toggleProjectPublished(id, currentlyPublished) {
+    const nextPublished = !currentlyPublished;
+    const { data: project, error: loadError } = await supabaseClient.from("projects")
+        .select("submission_status")
+        .eq("id", id)
+        .single();
+    if (loadError) return message(loadError.message, true);
+    if (nextPublished && project.submission_status !== "approved") {
+        return message("Approve the project before publishing it.", true);
+    }
+    if (nextPublished) {
+        try {
+            const { recipients } = await callProjectNotifications({
+                action: "get-project-recipients",
+                project_id: Number(id)
+            });
+            if (!recipients.length) {
+                return message("Add at least one private team email in Edit Project before publishing.", true);
+            }
+        } catch (error) {
+            return message(error.message, true);
+        }
+    }
+    const { data: changedProject, error } = await supabaseClient.from("projects")
+        .update({ published: nextPublished })
+        .eq("id", id)
+        .select("id")
+        .maybeSingle();
+    if (error) return message(error.message, true);
+    if (!changedProject) return message("Project publication state was not changed.", true);
+    if (!nextPublished) {
+        message("Project unpublished.");
+        await loadProjects();
+        return;
+    }
+    try {
+        const result = await dispatchProjectNotifications();
+        message(`Project published. ${result.accepted} notification(s) accepted by Resend; ${result.failed} failed.${result.moreQueued ? " More notifications remain queued." : ""}`, Boolean(result.failed || result.moreQueued));
+    } catch (error) {
+        message(`Project published, but dispatch could not run. Notifications remain queued. ${error.message}`, true);
+    }
+    await loadProjects();
 }
 
 async function loadProjectSubmissions() {
     const list = byId("projectSubmissionsList");
     if (!list) return;
-    const { data, error } = await supabaseClient.from("project_submissions")
-        .select("*").eq("status", "pending").order("created_at", { ascending: true });
-    if (error) {
+    let data;
+    try {
+        ({ submissions: data } = await callProjectNotifications({ action: "project-submissions" }));
+    } catch (error) {
         list.innerHTML = `<div class="empty-state">${esc(error.message)}</div>`;
         return;
     }
@@ -919,7 +1219,19 @@ async function loadProjectSubmissions() {
     }
     list.innerHTML = data.map(item => {
         const members = Array.isArray(item.team_members)
-            ? item.team_members.map(member => typeof member === "string" ? member : member.details || member.full_name || "").filter(Boolean)
+            ? item.team_members.map(member => {
+                if (typeof member === "string") {
+                    return { source: {}, details: member, full_name: member.split(/\s+[—–|]\s+/)[0].trim(), email: "", member_role: "" };
+                }
+                const details = member.details || member.full_name || member.name || "";
+                return {
+                    source: member,
+                    details,
+                    full_name: member.full_name || member.name || details.split(/\s+[—–|]\s+/)[0].trim(),
+                    email: member.email || "",
+                    member_role: member.member_role || ""
+                };
+            }).filter(member => member.full_name || member.details)
             : [];
         return `<article class="content-card">
             <div>
@@ -927,11 +1239,32 @@ async function loadProjectSubmissions() {
                 <h3>${esc(item.title)}</h3>
                 <p>${esc(item.description || "")}</p>
                 ${item.technologies ? `<p><strong>Technologies:</strong> ${esc(item.technologies)}</p>` : ""}
-                ${members.length ? `<p><strong>Team:</strong> ${esc(members.join(", "))}</p>` : ""}
+                ${members.length ? `
+                    <p><strong>Team:</strong> ${esc(members.map(member => member.full_name || member.details).join(", "))}</p>
+                    <div class="submission-team-contacts">
+                        ${members.map((member, index) => `
+                            <label>${esc(member.full_name || member.details)} email
+                                <input class="submission-team-contact" type="email" maxlength="254"
+                                    data-member-name="${esc(member.full_name || member.details)}"
+                                    data-member-details="${esc(member.details)}"
+                                    data-member-role="${esc(member.member_role)}"
+                                    data-member-source="${esc(JSON.stringify(member.source))}"
+                                    value="${esc(member.email)}"
+                                    placeholder="student@nmit.ac.in">
+                            </label>
+                        `).join("")}
+                    </div>
+                ` : ""}
+                <label>Submitting student
+                    <input class="submission-student-name" type="text" maxlength="160" value="${esc(item.submitter_name || "")}" placeholder="Student full name" required>
+                </label>
+                <label>Student email
+                    <input class="submission-student-email" type="email" maxlength="254" value="${esc(item.submitter_email || "")}" placeholder="student@nmit.ac.in" required>
+                </label>
                 <p><strong>Submitted:</strong> ${esc(formatAdminDate(item.created_at))}</p>
             </div>
             <div class="content-actions">
-                <button type="button" class="approve-submission primary-button" data-id="${esc(item.id)}">Approve &amp; Publish</button>
+                <button type="button" class="approve-submission primary-button" data-id="${esc(item.id)}">Approve</button>
                 <button type="button" class="reject-submission danger-button" data-id="${esc(item.id)}">Reject</button>
             </div>
         </article>`;
@@ -939,15 +1272,49 @@ async function loadProjectSubmissions() {
 }
 
 async function reviewSubmission(id, approve) {
+    const button = [...document.querySelectorAll(approve ? ".approve-submission" : ".reject-submission")]
+        .find(item => item.dataset.id === String(id));
+    const card = button?.closest(".content-card");
+    const submitterName = card?.querySelector(".submission-student-name")?.value.trim() || "";
+    const submitterEmail = card?.querySelector(".submission-student-email")?.value.trim() || "";
+    const teamMembers = [...(card?.querySelectorAll(".submission-team-contact") || [])].map(input => ({
+        ...JSON.parse(input.dataset.memberSource || "{}"),
+        full_name: input.dataset.memberName || "",
+        details: input.dataset.memberDetails || "",
+        member_role: input.dataset.memberRole || null,
+        email: input.value.trim().toLowerCase()
+    }));
+    if (!submitterName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submitterEmail)) {
+        return message("Enter the submitting student's name and a valid email address before review.", true);
+    }
+    if (approve && teamMembers.some(member =>
+        !member.email || member.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(member.email))) {
+        return message("Enter a valid email address for every team member before approval.", true);
+    }
     if (!confirm(approve
-        ? "Approve this submission and publish it as a project?"
+        ? "Approve this submission? Publication is a separate action."
         : "Reject this project submission?")) return;
-    const { data, error } = await supabaseClient.rpc("review_civil_project_submission", {
+    const rejectionReason = approve ? null : window.prompt("Optional rejection reason for the student:", "");
+    if (!approve && rejectionReason === null) return;
+    const { data, error } = await supabaseClient.rpc("review_civil_project_submission_with_notifications", {
         p_submission_id: Number(id),
         p_approve: approve,
+        p_rejection_reason: rejectionReason,
+        p_submitter_name: submitterName,
+        p_submitter_email: submitterEmail,
+        p_team_members: approve ? teamMembers : null
     });
     if (error) return message(error.message, true);
-    message(approve ? `Submission approved and published as project ${data}.` : "Submission rejected.");
+    let deliveryMessage = "";
+    try {
+        const result = await dispatchProjectNotifications();
+        deliveryMessage = ` ${result.accepted} email(s) accepted by Resend; ${result.failed} failed.${result.moreQueued ? " More notifications remain queued." : ""}`;
+    } catch (dispatchError) {
+        deliveryMessage = ` Email dispatch could not run; notifications remain queued. ${dispatchError.message}`;
+    }
+    message(approve
+        ? `Submission approved as project ${data}; it remains unpublished until you publish it.${deliveryMessage}`
+        : `Submission rejected.${deliveryMessage}`);
     await Promise.all([loadProjectSubmissions(), loadProjects(), loadStats()]);
 }
 
@@ -981,6 +1348,73 @@ function formatAdminDate(value) {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 }
+
+async function loadNotificationHistory() {
+    const list = byId("notificationHistoryList");
+    const status = byId("notificationHistoryMessage");
+    if (!list) return;
+    list.innerHTML = '<div class="empty-state">Loading notification history...</div>';
+    try {
+        const { notifications } = await callProjectNotifications({ action: "history" });
+        if (!notifications.length) {
+            list.innerHTML = '<div class="empty-state">No notification activity yet.</div>';
+            return;
+        }
+        const labels = {
+            project_approved: "Project approved",
+            project_rejected: "Project rejected",
+            project_published: "Project published",
+            member_welcome: "Club member welcome"
+        };
+        list.innerHTML = notifications.map(item => `
+            <article class="content-card notification-history-card">
+                <div>
+                    <span class="dashboard-label">${esc(labels[item.event_type] || item.event_type)}</span>
+                    <h3>${item.event_type === "member_welcome" ? "Member:" : "Project:"} ${esc(item.entity_title || "Notification")}</h3>
+                    <p><strong>Recipient:</strong> ${esc(item.recipient_name)} · ${esc(item.recipient_email)}</p>
+                    <p><strong>Status:</strong> ${item.status === "accepted" ? "Accepted by Resend" : esc(item.status)}</p>
+                    <p><strong>Created:</strong> ${esc(formatAdminDate(item.created_at))} · <strong>Last attempt:</strong> ${esc(formatAdminDate(item.last_attempt_at))} · <strong>Accepted:</strong> ${esc(formatAdminDate(item.accepted_at))}</p>
+                    <p><strong>Attempts:</strong> ${esc(item.attempt_count)}</p>
+                    ${item.last_error ? `<p class="error-message"><strong>Failure:</strong> ${esc(item.last_error)}</p>` : ""}
+                    ${item.provider_message_id ? `<p><strong>Provider reference:</strong> ${esc(item.provider_message_id)}</p>` : ""}
+                </div>
+                ${item.status === "failed" ? `<button type="button" class="retry-notification secondary-button" data-id="${esc(item.id)}">Retry email</button>` : ""}
+            </article>
+        `).join("");
+        if (status) status.textContent = "Resend acceptance is shown as provider accepted; it does not confirm inbox delivery.";
+    } catch (error) {
+        list.innerHTML = `<div class="empty-state">${esc(error.message)}</div>`;
+        if (status) status.textContent = "Unable to load notification history.";
+    }
+}
+
+async function retryNotification(id) {
+    if (!confirm("Retry this failed email?")) return;
+    try {
+        const result = await callProjectNotifications({ action: "retry", id });
+        message(result.status === "accepted"
+            ? "Email accepted by Resend."
+            : "Retry attempted, but the provider did not accept the email.", result.status !== "accepted");
+    } catch (error) {
+        message(error.message, true);
+    }
+    await loadNotificationHistory();
+}
+
+byId("refreshNotificationHistory")?.addEventListener("click", loadNotificationHistory);
+byId("processNotificationQueue")?.addEventListener("click", async () => {
+    const button = byId("processNotificationQueue");
+    button.disabled = true;
+    try {
+        const result = await dispatchProjectNotifications();
+        message(`${result.accepted} email(s) accepted by Resend; ${result.failed} failed; ${result.processed} attempted.${result.moreQueued ? " More notifications remain queued." : ""}`, Boolean(result.failed || result.moreQueued));
+    } catch (error) {
+        message(error.message, true);
+    } finally {
+        button.disabled = false;
+    }
+    await loadNotificationHistory();
+});
 
 async function loadAdminManagement() {
     if (currentAdminRole !== "super_admin" || !byId("administratorsList")) return;
@@ -1165,6 +1599,11 @@ document.addEventListener("click", event => {
         reviewSubmission(submissionButton.dataset.id, submissionButton.classList.contains("approve-submission"));
         return;
     }
+    const retryButton = event.target.closest(".retry-notification");
+    if (retryButton) {
+        retryNotification(retryButton.dataset.id);
+        return;
+    }
     const button = event.target.closest("button[data-id]"); if (!button) return; const id = button.dataset.id;
     if (button.classList.contains("edit-project")) editProject(id); if (button.classList.contains("delete-project")) removeProject(id);
     if (button.classList.contains("edit-event")) editEvent(id); if (button.classList.contains("delete-event")) removeRecord("events", id, "event", loadEvents);
@@ -1174,6 +1613,7 @@ document.addEventListener("click", event => {
     if (button.classList.contains("toggle-achievement")) toggleAchievementPublished(id, button.dataset.published === "true");
     if (button.classList.contains("approve-project")) reviewProject(id, "approved");
     if (button.classList.contains("reject-project")) reviewProject(id, "rejected");
+    if (button.classList.contains("toggle-project-publication")) toggleProjectPublished(id, button.dataset.published === "true");
     if (button.classList.contains("view-registrations")) exportEventRegistrations(id, button.dataset.title);
     if (button.classList.contains("edit-announcement")) editAnnouncement(id);
     if (button.classList.contains("delete-announcement")) removeRecord("announcements", id, "announcement", loadAnnouncements);

@@ -30,6 +30,7 @@
                 <a href="index.html#gallery">Gallery</a>
                 <a href="achievements.html">Achievements</a>
                 <a href="index.html#announcements">Announcements</a>
+                <a href="index.html#contact" class="nav-button nav-mobile-button">Join Us</a>
             </nav>
             <a href="index.html#contact" class="nav-button">Join Us</a>
         </div>
@@ -79,6 +80,10 @@
                 </div>
                 <form id="projectSubmissionForm" class="submission-form">
                     <div class="form-grid">
+                        <label>Your name<input name="submitter_name" type="text" maxlength="160" autocomplete="name" required></label>
+                        <label>Your college email<input name="submitter_email" type="email" maxlength="254" autocomplete="email" required></label>
+                    </div>
+                    <div class="form-grid">
                         <label>Project title<input name="title" type="text" required></label>
                         <label>Category
                             <select name="category" required>
@@ -101,7 +106,9 @@
                         <label>Live demonstration URL<input name="live_url" type="url" placeholder="https://..."></label>
                         <label>Demonstration video URL<input name="demo_video_url" type="url" placeholder="https://youtube.com/..."></label>
                     </div>
-                    <label>Team member names and profile links<textarea name="team_members" rows="4" placeholder="Name — profile links — role and contribution"></textarea></label>
+                    <label>Team member names and profile links<textarea name="team_members" rows="4" placeholder="One person per line: Name — profile links — role and contribution"></textarea></label>
+                    <label>Team member email addresses<textarea name="team_member_emails" rows="4" placeholder="One email per line, in the same order as the team member names"></textarea></label>
+                    <p class="form-help">Email addresses are used only for project notifications and are not shown on the public website.</p>
                     <p id="projectSubmissionMessage" class="form-message" aria-live="polite"></p>
                     <button class="btn primary-btn" type="submit">Submit for Review</button>
                 </form>

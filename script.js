@@ -182,6 +182,12 @@ async function loadProjects() {
     window.publicProjects = data;
     populateProjectFilters(data);
     renderProjectCards(data);
+    const requestedProjectId = new URLSearchParams(window.location.search).get("project");
+    if (requestedProjectId) {
+        const projectButton = [...container.querySelectorAll(".project-details-button")]
+            .find(button => button.dataset.projectId === requestedProjectId);
+        projectButton?.click();
+    }
 
 }
 
@@ -1514,31 +1520,60 @@ document.getElementById("projectSubmissionForm")?.addEventListener("submit", asy
     const submitButton = form.querySelector("button[type='submit']");
     const message = document.getElementById("projectSubmissionMessage");
     const data = Object.fromEntries(new FormData(form).entries());
+    const submitterName = String(data.submitter_name || "").trim();
+    const submitterEmail = String(data.submitter_email || "").trim().toLowerCase();
+    const memberDetails = String(data.team_members || "").split("\n").map(line => line.trim()).filter(Boolean);
+    const memberEmails = String(data.team_member_emails || "").split("\n").map(line => line.trim()).filter(Boolean);
+    if (!submitterName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submitterEmail) || submitterEmail.length > 254) {
+        if (message) message.textContent = "Enter your name and a valid college email address.";
+        return;
+    }
+    if (memberDetails.length !== memberEmails.length ||
+        memberEmails.some(email => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254)) {
+        if (message) message.textContent = "Enter one valid team-member email per name, in the same order.";
+        return;
+    }
+    const teamMembers = memberDetails.map((details, index) => {
+        const [fullName, memberRole] = details.split(/\s+[—–|]\s+/);
+        return {
+            details,
+            full_name: fullName.trim() || details,
+            member_role: memberRole || null,
+            email: memberEmails[index].toLowerCase()
+        };
+    });
     submitButton.disabled = true;
     submitButton.textContent = "Submitting...";
     if (message) message.textContent = "";
 
-    const teamMembers = String(data.team_members || "").split("\n").map(line => line.trim()).filter(Boolean).map(line => ({ details: line }));
-    const { error } = await supabaseClient.from("project_submissions").insert({
-        title: data.title,
-        category: data.category,
-        description: data.description,
-        technologies: data.technologies || null,
-        github_url: data.github_url || null,
-        live_url: data.live_url || null,
-        demo_video_url: data.demo_video_url || null,
-        team_members: teamMembers,
-        status: "pending"
-    });
-
-    if (error) {
-        if (message) message.textContent = `Submission failed: ${error.message}`;
-    } else {
+    try {
+        const { data: result, error } = await supabaseClient.functions.invoke("project-notifications", {
+            body: {
+                action: "submit-project",
+                submission: {
+                    title: data.title,
+                    category: data.category,
+                    description: data.description,
+                    technologies: data.technologies || null,
+                    github_url: data.github_url || null,
+                    live_url: data.live_url || null,
+                    demo_video_url: data.demo_video_url || null,
+                    submitter_name: submitterName,
+                    submitter_email: submitterEmail,
+                    team_members: teamMembers
+                }
+            }
+        });
+        if (error) throw error;
+        if (result?.error) throw new Error(result.error);
         form.reset();
         if (message) message.textContent = "Project submitted successfully. An administrator will review it before publication.";
+    } catch (error) {
+        if (message) message.textContent = `Submission failed: ${error.message}`;
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit for Review";
     }
-    submitButton.disabled = false;
-    submitButton.textContent = "Submit for Review";
 });
 
 let eventRegistrationTrigger = null;

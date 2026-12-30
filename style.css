@@ -220,6 +220,10 @@ nav a:hover {
     color: #111820;
 }
 
+.nav-mobile-button {
+    display: none;
+}
+
 
 /* =========================================
    HERO
@@ -1067,6 +1071,10 @@ footer {
 
 @media (max-width: 950px) {
 
+    .nav-container > .nav-button {
+        display: none;
+    }
+
     .nav-toggle {
         display: grid;
         width: 42px;
@@ -1090,7 +1098,9 @@ footer {
         right: 5%;
         display: grid;
         gap: 0;
+        max-height: calc(100vh - 88px);
         padding: 10px;
+        overflow-y: auto;
         border: 1px solid rgba(255,255,255,.12);
         background: #0a121c;
     }
@@ -1098,6 +1108,12 @@ footer {
     nav.open a {
         padding: 12px;
         border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    nav.open .nav-mobile-button {
+        display: inline-flex;
+        justify-self: start;
+        margin: 8px 12px;
     }
 
     .project-controls,
@@ -1142,10 +1158,6 @@ footer {
 
     .nav-container {
         min-height: 68px;
-    }
-
-    .nav-button {
-        display: none;
     }
 
     .hero h1 {

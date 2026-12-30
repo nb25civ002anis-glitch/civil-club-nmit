@@ -1,2 +1,5 @@
 [functions.admin-management]
 verify_jwt = true
+
+[functions.project-notifications]
+verify_jwt = false

@@ -45,6 +45,10 @@
                 <span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">Team</span>
             </button>
 
+            <button class="nav-item" data-section="notifications" data-roles="super_admin,admin" title="Notifications">
+                <span class="nav-icon" aria-hidden="true">✉</span><span class="nav-label">Notifications</span>
+            </button>
+
             <button class="nav-item" data-section="gallery" title="Gallery">
                 <span class="nav-icon" aria-hidden="true">▧</span><span class="nav-label">Gallery</span>
             </button>
@@ -466,6 +470,14 @@
             type="text"
             placeholder="Enter team lead name"
         >
+        <label for="projectTeamLeadEmail">Team lead email (private; required to publish)</label>
+        <input
+            id="projectTeamLeadEmail"
+            type="email"
+            maxlength="254"
+            autocomplete="email"
+            placeholder="student@nmit.ac.in"
+        >
 
         <div class="members-header">
 
@@ -560,6 +572,24 @@
 
         </section>
 
+<section id="notifications" class="dashboard-section" data-roles="super_admin,admin">
+    <div class="section-heading">
+        <div>
+            <p class="dashboard-label">EMAIL DELIVERY</p>
+            <h2>Notification History</h2>
+        </div>
+        <div class="content-actions">
+            <button id="processNotificationQueue" type="button" class="primary-button">Send queued emails</button>
+            <button id="refreshNotificationHistory" type="button" class="secondary-button">Refresh</button>
+        </div>
+    </div>
+    <p id="notificationHistoryMessage" class="form-help" aria-live="polite">
+        Resend acceptance is shown as provider accepted; it does not confirm inbox delivery.
+    </p>
+    <div id="notificationHistoryList" class="content-list">
+        <div class="empty-state">Loading notification history...</div>
+    </div>
+</section>
 
       <!-- TEAM -->
 
@@ -611,6 +641,10 @@
                 placeholder="Enter full name"
             >
 
+        </div>
+        <div>
+            <label for="memberEmail">Student email (private; required when activating students)</label>
+            <input id="memberEmail" type="email" maxlength="254" autocomplete="email" placeholder="student@nmit.ac.in">
         </div>
         <div style="margin-top: 16px;">
 
