@@ -1072,19 +1072,27 @@ footer {
 @media (max-width: 950px) {
 
     .nav-container > .nav-button {
-        display: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
     }
 
     .nav-toggle {
         display: grid;
         width: 42px;
         height: 42px;
+        flex: 0 0 42px;
         place-items: center;
         border: 1px solid rgba(255,255,255,.18);
         border-radius: 6px;
         background: transparent;
         color: #fff;
         cursor: pointer;
+    }
+
+    nav.open ~ .nav-button {
+        display: none;
     }
 
     nav {
@@ -1158,6 +1166,24 @@ footer {
 
     .nav-container {
         min-height: 68px;
+        gap: 10px;
+    }
+
+    .logo {
+        min-width: 0;
+        flex: 1 1 auto;
+        gap: 8px;
+    }
+
+    .logo-mark {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+    }
+
+    .nav-container > .nav-button {
+        padding: 8px 10px;
+        font-size: 12px;
     }
 
     .hero h1 {
@@ -1223,6 +1249,12 @@ footer {
 
     .footer-right {
         text-align: left;
+    }
+}
+
+@media (max-width: 380px) {
+    .logo > div:last-child span {
+        display: none;
     }
 }
 /* =========================================
@@ -3170,5 +3202,165 @@ footer p {
 
     nav.open {
         background: var(--charcoal);
+    }
+}
+
+.purpose-section .section-heading {
+    margin-bottom: 36px;
+}
+
+.vision-card {
+    padding: clamp(24px, 4vw, 42px);
+    border: 1px solid var(--forest-green);
+    border-radius: 16px;
+    background: var(--forest-green);
+    color: var(--cream);
+}
+
+.purpose-eyebrow {
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.vision-card h3 {
+    margin-bottom: 12px;
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+}
+
+.vision-statement {
+    max-width: 920px;
+    color: var(--cream);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(20px, 2.6vw, 30px);
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.vision-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 24px;
+    list-style: none;
+}
+
+.vision-keywords li {
+    padding: 7px 11px;
+    border: 1px solid rgba(231, 200, 121, .55);
+    border-radius: 999px;
+    background: rgba(37, 43, 51, .22);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.purpose-subsection {
+    margin-top: clamp(42px, 6vw, 64px);
+}
+
+.purpose-subsection-heading {
+    max-width: 720px;
+    margin-bottom: 22px;
+}
+
+.purpose-subsection-heading h3 {
+    margin-bottom: 7px;
+    color: var(--charcoal);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.2;
+}
+
+.purpose-subsection-heading p {
+    color: var(--muted);
+}
+
+.mission-grid,
+.objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.mission-card {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--silver);
+    border-radius: 12px;
+    background: var(--white);
+}
+
+.mission-number {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--ice-blue);
+    color: var(--forest-green);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.mission-card h4 {
+    margin-bottom: 6px;
+    color: var(--charcoal);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.mission-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.objectives-grid {
+    padding: 0;
+    counter-reset: objectives;
+    list-style: none;
+}
+
+.objectives-grid li {
+    position: relative;
+    min-width: 0;
+    padding: 14px 16px 14px 48px;
+    border: 1px solid rgba(191, 200, 208, .75);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .58);
+    color: var(--muted);
+    counter-increment: objectives;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.objectives-grid li::before {
+    position: absolute;
+    top: 13px;
+    left: 15px;
+    color: var(--forest-green);
+    content: counter(objectives, decimal-leading-zero);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+@media (max-width: 650px) {
+    .mission-grid,
+    .objectives-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mission-card {
+        padding: 17px;
     }
 }

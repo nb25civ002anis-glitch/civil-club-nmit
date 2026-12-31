@@ -2517,3 +2517,281 @@ body,
         width: 100%;
     }
 }
+
+#teamMemberForm {
+    width: 100%;
+    max-width: 1040px;
+    margin-right: auto;
+    margin-left: auto;
+    padding: clamp(20px, 3.2vw, 36px);
+}
+
+#teamMemberForm .team-member-form-header {
+    margin-bottom: 26px;
+}
+
+#teamMemberForm .team-member-form-header h3 {
+    margin-bottom: 8px;
+    font-size: 26px;
+}
+
+#teamMemberForm .team-member-form-header p,
+#teamMemberForm .team-member-section-heading > p:not(.dashboard-label) {
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+#teamMemberForm .team-member-form-section {
+    margin-top: 22px;
+    padding: clamp(18px, 2.5vw, 26px);
+    border: 1px solid var(--silver);
+    border-radius: 12px;
+    background: #fcfbf8;
+}
+
+#teamMemberForm .team-member-section-heading {
+    margin-bottom: 22px;
+}
+
+#teamMemberForm .team-member-section-heading .dashboard-label {
+    margin: 0 0 7px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+#teamMemberForm .team-member-section-heading h4 {
+    margin: 0 0 6px;
+    color: var(--charcoal);
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+#teamMemberForm .team-member-fields-grid,
+#teamMemberForm .team-member-profile-grid,
+#teamMemberForm .team-member-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 22px;
+}
+
+#teamMemberForm .team-member-field {
+    min-width: 0;
+}
+
+#teamMemberForm .team-member-field--full {
+    grid-column: 1 / -1;
+}
+
+#teamMemberForm .team-member-field > label {
+    display: block;
+    margin: 0 0 9px;
+    color: var(--charcoal);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+#teamMemberForm .team-member-field > input:not([type="file"]),
+#teamMemberForm .team-member-field > select,
+#teamMemberForm .team-member-field > textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 13px;
+    font: inherit;
+}
+
+#teamMemberForm .team-member-field > textarea {
+    min-height: 120px;
+    line-height: 1.55;
+}
+
+#teamMemberForm .team-member-active {
+    display: flex;
+    align-items: center;
+    align-self: end;
+    gap: 10px;
+    min-height: 46px;
+    margin: 0;
+    padding: 10px 13px;
+    border: 1px solid var(--silver);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--charcoal);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#teamMemberForm .team-member-active input,
+#teamMemberForm .team-member-remove-photo input {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    accent-color: var(--forest-green);
+}
+
+#teamMemberForm .team-member-photo-upload {
+    padding: 18px;
+    border: 1px dashed var(--silver);
+    border-radius: 10px;
+    background: var(--ice-blue);
+}
+
+#teamMemberForm .team-member-photo-upload > label:first-child {
+    display: block;
+    margin: 0 0 9px;
+    color: var(--charcoal);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#teamMemberForm .team-member-photo-upload > input[type="file"] {
+    width: 100%;
+    min-height: 0;
+    padding: 10px;
+    border: 1px solid var(--silver);
+    background: var(--white);
+    color: var(--charcoal);
+}
+
+#teamMemberForm input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--forest-green);
+    border-radius: 6px;
+    background: var(--forest-green);
+    color: var(--white);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#teamMemberForm .team-member-photo-upload .form-help {
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+#teamMemberForm .team-member-remove-photo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 0;
+    color: var(--charcoal);
+    font-size: 13px;
+}
+
+#teamMemberForm .team-member-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+#teamMemberForm .team-member-form-actions > button {
+    min-width: 140px;
+}
+
+#eventForm input:not([type="checkbox"]),
+#eventForm textarea,
+#eventForm select {
+    width: 100%;
+    min-height: 46px;
+    font: inherit;
+}
+
+#eventForm input[type="checkbox"] {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    accent-color: var(--forest-green);
+}
+
+#eventForm .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 8px;
+}
+
+#eventForm .event-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+#eventForm .event-form-actions > button {
+    min-height: 46px;
+    margin: 0;
+}
+
+#gallery .section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+}
+
+#gallery .section-heading > div {
+    grid-column: 1;
+}
+
+#gallery #uploadGalleryButton {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#gallery #newGalleryTitle,
+#gallery #newGalleryEvent {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--silver);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--charcoal);
+    font: inherit;
+}
+
+#gallery #newGalleryTitle {
+    grid-column: 1;
+}
+
+#gallery #newGalleryEvent {
+    grid-column: 2;
+}
+
+@media (max-width: 700px) {
+    .dashboard-page {
+        min-width: 0;
+    }
+
+    #teamMemberForm .team-member-fields-grid,
+    #teamMemberForm .team-member-profile-grid,
+    #teamMemberForm .team-member-controls-grid,
+    #gallery .section-heading {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #teamMemberForm .team-member-form-actions,
+    #eventForm .event-form-actions {
+        flex-direction: column;
+    }
+
+    #teamMemberForm .team-member-form-actions > button,
+    #eventForm .event-form-actions > button {
+        width: 100%;
+    }
+
+    #gallery #uploadGalleryButton,
+    #gallery #newGalleryTitle,
+    #gallery #newGalleryEvent {
+        grid-column: 1;
+    }
+
+    #gallery #uploadGalleryButton {
+        grid-row: auto;
+        justify-self: start;
+    }
+}

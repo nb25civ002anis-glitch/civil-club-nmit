@@ -571,163 +571,112 @@
     style="display: none; margin-bottom: 24px;"
 >
 
-    <h3>Add New Team Member</h3>
-
-    <p class="form-help">
-        Add faculty mentors, student leaders and other club members.
-    </p>
-
-
-   
-
-
-    <!-- NAME + ROLE -->
-
-    <div class="form-grid">
-
-        <div>
-
-            <label>Name</label>
-
-            <input
-                id="memberName"
-                type="text"
-                placeholder="Enter full name"
-            >
-
-        </div>
-        <div>
-            <label for="memberEmail">Student email (private; required when activating students)</label>
-            <input id="memberEmail" type="email" maxlength="254" autocomplete="email" placeholder="student@nmit.ac.in">
-        </div>
-        <div style="margin-top: 16px;">
-
-    <label>Member Type</label>
-
-    <select id="memberType">
-        <option value="student">Student</option>
-        <option value="faculty">Faculty Mentor</option>
-        <option value="coordinator">Coordinator</option>
-        <option value="other">Other</option>
-    </select>
-
-</div>
-
-
-        <div>
-
-            <label>Role / Position</label>
-
-            <input
-                id="memberRole"
-                type="text"
-                placeholder="e.g. Faculty Mentor / Club Coordinator / Project Head"
-            >
-
-        </div>
-        <div>
-            <label>LinkedIn Profile URL</label>
-            <input id="memberLinkedIn" type="text" inputmode="url" autocomplete="url" placeholder="linkedin.com/in/username">
-        </div>
-
+    <div class="team-member-form-header">
+        <h3>Add New Team Member</h3>
+        <p class="form-help">Add faculty mentors, student leaders and other club members.</p>
     </div>
 
+    <section class="team-member-form-section">
+        <div class="team-member-section-heading">
+            <p class="dashboard-label">MEMBER INFORMATION</p>
+            <h4>Member &amp; Contact Details</h4>
+            <p>Name, email, member type and role information.</p>
+        </div>
 
-    <!-- DEPARTMENT -->
+        <div class="team-member-fields-grid">
+            <div class="team-member-field">
+                <label for="memberName">Name</label>
+                <input id="memberName" type="text" placeholder="Enter full name">
+            </div>
+            <div class="team-member-field">
+                <label for="memberEmail">Student email (private; required when activating students)</label>
+                <input id="memberEmail" type="email" maxlength="254" autocomplete="email" placeholder="student@nmit.ac.in">
+            </div>
+            <div class="team-member-field">
+                <label for="memberType">Member Type</label>
+                <select id="memberType">
+                    <option value="student">Student</option>
+                    <option value="faculty">Faculty Mentor</option>
+                    <option value="coordinator">Coordinator</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="team-member-field">
+                <label for="memberRole">Role / Position</label>
+                <input id="memberRole" type="text" placeholder="e.g. Faculty Mentor / Club Coordinator / Project Head">
+            </div>
+            <div class="team-member-field team-member-field--full">
+                <label for="memberLinkedIn">LinkedIn Profile URL</label>
+                <input id="memberLinkedIn" type="text" inputmode="url" autocomplete="url" placeholder="linkedin.com/in/username">
+            </div>
+        </div>
+    </section>
 
-    <label>Department</label>
+    <section class="team-member-form-section">
+        <div class="team-member-section-heading">
+            <p class="dashboard-label">PROFILE</p>
+            <h4>Department &amp; Biography</h4>
+            <p>Add the member's department, designation or year, and a short introduction.</p>
+        </div>
 
-    <input
-        id="memberDepartment"
-        type="text"
-        placeholder="e.g. Civil Engineering"
-    >
+        <div class="team-member-profile-grid">
+            <div class="team-member-field">
+                <label for="memberDepartment">Department</label>
+                <input id="memberDepartment" type="text" placeholder="e.g. Civil Engineering">
+            </div>
+            <div id="facultyMemberFields" class="team-member-field">
+                <label for="memberDesignation">Designation</label>
+                <input id="memberDesignation" type="text" placeholder="e.g. Assistant Professor">
+            </div>
+            <div id="studentMemberFields" class="team-member-field" style="display: none;">
+                <label for="memberYear">Year / Semester</label>
+                <input id="memberYear" type="text" placeholder="e.g. 2nd Year / 4th Semester">
+            </div>
+            <div class="team-member-field team-member-field--full">
+                <label for="memberBio">Short Bio</label>
+                <textarea id="memberBio" rows="4" placeholder="Short description about the member..."></textarea>
+            </div>
+        </div>
+    </section>
 
+    <section class="team-member-form-section">
+        <div class="team-member-section-heading">
+            <p class="dashboard-label">DISPLAY &amp; STATUS</p>
+            <h4>Display Order &amp; Availability</h4>
+            <p>Control the member's position in the team list and whether they are active.</p>
+        </div>
 
-    <!-- FACULTY DESIGNATION -->
+        <div class="team-member-controls-grid">
+            <div class="team-member-field">
+                <label for="memberDisplayOrder">Display Order</label>
+                <input id="memberDisplayOrder" type="number" min="0" value="0">
+            </div>
+            <label class="team-member-active">
+                <input id="memberActive" type="checkbox" checked>
+                <span>Active member</span>
+            </label>
+        </div>
+    </section>
 
-    <div id="facultyMemberFields">
+    <section class="team-member-form-section">
+        <div class="team-member-section-heading">
+            <p class="dashboard-label">PROFILE PHOTO</p>
+            <h4>Photo</h4>
+            <p>Upload a clear, professional photograph. Photos are optional.</p>
+        </div>
 
-        <label>Designation</label>
+        <div class="team-member-photo-upload">
+            <label for="memberImage">Choose a photo <span class="optional-label">(Optional)</span></label>
+            <input id="memberImage" type="file" accept="image/*">
+            <p id="memberPhotoStatus" class="form-help">No photo selected. Photos are optional.</p>
+            <label class="team-member-remove-photo">
+                <input id="removeMemberPhoto" type="checkbox">
+                <span>Remove existing photo when updating</span>
+            </label>
+        </div>
+    </section>
 
-        <input
-            id="memberDesignation"
-            type="text"
-            placeholder="e.g. Assistant Professor"
-        >
-
-    </div>
-
-
-    <!-- STUDENT YEAR -->
-
-    <div
-        id="studentMemberFields"
-        style="display: none;"
-    >
-
-        <label>Year / Semester</label>
-
-        <input
-            id="memberYear"
-            type="text"
-            placeholder="e.g. 2nd Year / 4th Semester"
-        >
-
-    </div>
-
-
-    <!-- BIO -->
-
-    <label>Short Bio</label>
-
-    <textarea
-        id="memberBio"
-        rows="4"
-        placeholder="Short description about the member..."
-    ></textarea>
-
-    <label>Display Order</label>
-    <input id="memberDisplayOrder" type="number" min="0" value="0">
-
-    <label>
-        <input id="memberActive" type="checkbox" checked>
-        Active member
-    </label>
-
-
-    <!-- PHOTO -->
-
-  <label>Photo <span style="font-weight: normal; color: #94a3b8;">(Optional)</span></label>
-
-    <input
-        id="memberImage"
-        type="file"
-        accept="image/*"
-    >
-
-    <p
-        id="memberPhotoStatus"
-        class="form-help"
-    >
-        No photo selected. Photos are optional.
-    </p>
-
-    <label>
-        <input id="removeMemberPhoto" type="checkbox">
-        Remove existing photo when updating
-    </label>
-
-
-    <!-- BUTTONS -->
-
-    <div
-        style="
-            margin-top: 20px;
-            display: flex;
-            gap: 12px;
-        "
-    >
+    <div class="team-member-form-actions">
 
         <button
             id="saveTeamMemberButton"
@@ -826,13 +775,15 @@
             placeholder="Image URL — direct upload later"
         >
 
-        <button type="button" id="saveEventButton">
-            Save Event
-        </button>
+        <div class="event-form-actions">
+            <button type="button" id="saveEventButton">
+                Save Event
+            </button>
 
-        <button id="cancelEventButton">
-            Cancel
-        </button>
+            <button id="cancelEventButton">
+                Cancel
+            </button>
+        </div>
 
     </div>
 
