@@ -337,203 +337,157 @@
             </div>
 <div id="projectForm" class="form-card" style="display: none; margin-bottom: 24px;">
 
-    <h3>Add New Project</h3>
+    <div class="project-form-header">
+        <h3>Add New Project</h3>
+        <p>Enter the project information, team details, and photos below.</p>
+    </div>
 
-    <div class="form-grid">
-
-        <div>
-            <label>Project Title</label>
-            <input
-                id="projectTitle"
-                type="text"
-                placeholder="Enter project name"
-            >
+    <section class="project-form-section project-details-admin">
+        <div class="project-form-section-heading">
+            <p class="dashboard-label">PROJECT DETAILS</p>
+            <h4>Project Details</h4>
+            <p>Set the project name, category, status, and background information.</p>
         </div>
 
-        <div>
-            <label>Category</label>
-            <input
-                id="projectCategory"
-                type="text"
-                placeholder="e.g. Sustainability"
-            >
-        </div>
+        <div class="project-details-grid">
+            <div class="project-form-field">
+                <label>Project Title</label>
+                <input id="projectTitle" type="text" placeholder="Enter project name">
+            </div>
 
-        <div>
-            <label>Hackathon / Competition</label>
-            <input
-                id="projectHackathon"
-                type="text"
-                placeholder="e.g. ISRO Bharatiya Antariksh Hackathon 2026"
-            >
-        </div>
+            <div class="project-form-field">
+                <label>Category</label>
+                <input id="projectCategory" type="text" placeholder="e.g. Sustainability">
+            </div>
 
-        <div>
-            <label>Status</label>
+            <div class="project-form-field">
+                <label>Hackathon / Competition</label>
+                <input id="projectHackathon" type="text" placeholder="e.g. ISRO Bharatiya Antariksh Hackathon 2026">
+            </div>
 
-            <select id="projectStatus">
+            <div class="project-form-field">
+                <label>Status</label>
+                <select id="projectStatus">
+                    <option value="completed">Completed</option>
+                    <option value="ongoing">Ongoing</option>
+                    <option value="upcoming">Upcoming</option>
+                </select>
+            </div>
 
-                <option value="completed">Completed</option>
-                <option value="ongoing">Ongoing</option>
-                <option value="upcoming">Upcoming</option>
+            <div class="project-form-field">
+                <label>Submission Status</label>
+                <select id="projectSubmissionStatus">
+                    <option value="approved">Approved</option>
+                    <option value="pending">Pending</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
 
-            </select>
-        </div>
-        <div>
-            <label>Submission Status</label>
-            <select id="projectSubmissionStatus">
-                <option value="approved">Approved</option>
-                <option value="pending">Pending</option>
-                <option value="rejected">Rejected</option>
-            </select>
-        </div>
-        <label class="checkbox-label"><input id="projectPublished" type="checkbox" checked> Published on website</label>
+            <label class="checkbox-label project-published-field">
+                <input id="projectPublished" type="checkbox" checked>
+                Published on website
+            </label>
 
-        <div class="project-cover-upload">
-            <label for="projectCoverImage">Cover Image <span class="optional-label">(Optional)</span></label>
-            <input
-                id="projectCoverImage"
-                type="file"
-                accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
-            >
-            <p id="projectCoverImageStatus" class="form-help" aria-live="polite">
-                Choose a JPG, PNG, or WEBP image under 5 MB.
-            </p>
-            <div id="projectCoverImagePreview" class="project-cover-preview" hidden>
-                <img id="projectCoverPreviewImage" alt="Project cover preview">
-                <div class="project-cover-preview-actions">
-                    <span id="projectCoverPreviewLabel"></span>
-                    <button id="removeProjectCoverButton" type="button" class="secondary-button">Remove Image</button>
+            <div class="project-form-field project-form-field--full">
+                <label>Description</label>
+                <textarea id="projectDescription" rows="5" placeholder="Describe the project..."></textarea>
+            </div>
+
+            <div class="project-form-field">
+                <label>Project / Hackathon Date</label>
+                <input id="projectDate" type="date">
+            </div>
+
+            <div class="project-form-field project-form-field--full">
+                <label>Problem Statement</label>
+                <textarea id="projectProblemStatement" rows="5" placeholder="What problem was this project or hackathon addressing?"></textarea>
+            </div>
+
+            <div class="project-cover-upload project-form-field project-form-field--full">
+                <label for="projectCoverImage">Cover Image <span class="optional-label">(Optional)</span></label>
+                <input
+                    id="projectCoverImage"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                >
+                <p id="projectCoverImageStatus" class="form-help" aria-live="polite">
+                    Choose a JPG, PNG, or WEBP image under 5 MB.
+                </p>
+                <div id="projectCoverImagePreview" class="project-cover-preview" hidden>
+                    <img id="projectCoverPreviewImage" alt="Project cover preview">
+                    <div class="project-cover-preview-actions">
+                        <span id="projectCoverPreviewLabel"></span>
+                        <button id="removeProjectCoverButton" type="button" class="secondary-button">Remove Image</button>
+                    </div>
                 </div>
             </div>
         </div>
+    </section>
 
-    </div>
-<label>Description</label>
+    <section class="project-form-section project-result-admin">
+        <div class="project-form-section-heading">
+            <p class="dashboard-label">RESULT / ACHIEVEMENT</p>
+            <h4>Result / Achievement</h4>
+            <p>Highlight awards, selections, outcomes, or notable project results.</p>
+        </div>
+        <div class="project-form-field">
+            <label>Result / Achievement</label>
+            <textarea id="projectResult" rows="4" placeholder="Enter the result, achievement, award, selection, or outcome..."></textarea>
+        </div>
+    </section>
 
-<textarea
-    id="projectDescription"
-    rows="5"
-    placeholder="Describe the project..."
-></textarea>
-
-
-<!-- PROJECT / HACKATHON DATE -->
-
-<label>Project / Hackathon Date</label>
-
-<input
-    id="projectDate"
-    type="date"
->
-
-
-<!-- PROBLEM STATEMENT -->
-
-<label>Problem Statement</label>
-
-<textarea
-    id="projectProblemStatement"
-    rows="5"
-    placeholder="What problem was this project or hackathon addressing?"
-></textarea>
-
-
-<!-- RESULT / ACHIEVEMENT -->
-
-<label>Result / Achievement</label>
-
-<textarea
-    id="projectResult"
-    rows="4"
-    placeholder="Enter the result, achievement, award, selection, or outcome..."
-></textarea>
-
-    <!-- PROJECT TEAM -->
-
-    <div class="project-team-admin">
-
-        <p class="dashboard-label">
-            PROJECT TEAM
-        </p>
-
-        <h3>Team Lead & Participating Members</h3>
-
-        <p class="form-help">
-            Add the students who participated in this specific project or hackathon.
-        </p>
-
-        <label>Team Lead</label>
-
-        <input
-            id="projectTeamLead"
-            type="text"
-            placeholder="Enter team lead name"
-        >
-        <label for="projectTeamLeadEmail">Team lead email (private; required to publish)</label>
-        <input
-            id="projectTeamLeadEmail"
-            type="email"
-            maxlength="254"
-            autocomplete="email"
-            placeholder="student@nmit.ac.in"
-        >
-
-        <div class="members-header">
-
-            <label>Participating Members</label>
-
-            <button
-                id="addProjectMemberButton"
-                type="button"
-                class="secondary-button"
-            >
-                + Add Member
-            </button>
-
+    <section class="project-form-section project-team-admin">
+        <div class="project-form-section-heading">
+            <p class="dashboard-label">PROJECT TEAM</p>
+            <h4>Project Team</h4>
+            <p>Add the students who participated in this specific project or hackathon.</p>
         </div>
 
-                <div id="projectMembersList"></div>
+        <div class="project-team-lead-fields">
+            <div class="project-form-field">
+                <label>Team Lead</label>
+                <input id="projectTeamLead" type="text" placeholder="Enter team lead name">
+            </div>
+            <div class="project-form-field">
+                <label for="projectTeamLeadEmail">Team lead email (private; required to publish)</label>
+                <input
+                    id="projectTeamLeadEmail"
+                    type="email"
+                    maxlength="254"
+                    autocomplete="email"
+                    placeholder="student@nmit.ac.in"
+                >
+            </div>
+        </div>
 
-    </div>
+        <div class="members-header">
+            <div>
+                <label>Participating Members</label>
+                <p class="form-help">Add each member's name and optional role. Email addresses are used for project updates.</p>
+            </div>
+            <button id="addProjectMemberButton" type="button" class="secondary-button">
+                + Add Member
+            </button>
+        </div>
 
+        <div id="projectMembersList"></div>
+    </section>
 
-    <!-- PROJECT / HACKATHON PHOTOS -->
+    <section class="project-form-section project-photos-admin">
+        <div class="project-form-section-heading">
+            <p class="dashboard-label">PROJECT PHOTOS</p>
+            <h4>Project Photos</h4>
+            <p>Upload photographs related to this specific project or hackathon.</p>
+        </div>
 
-    <div class="project-photos-admin">
+        <div class="project-form-field project-photo-upload">
+            <label for="projectPhotos">Select Photographs</label>
+            <input id="projectPhotos" type="file" accept="image/*" multiple>
+            <p id="projectPhotosStatus" class="form-help">No photographs selected.</p>
+        </div>
+    </section>
 
-        <p class="dashboard-label">
-            PROJECT PHOTOS
-        </p>
-
-        <h3>Project / Hackathon Photographs</h3>
-
-        <p class="form-help">
-            Upload photographs related to this specific project or hackathon.
-        </p>
-
-        <label for="projectPhotos">
-            Select Photographs
-        </label>
-
-        <input
-            id="projectPhotos"
-            type="file"
-            accept="image/*"
-            multiple
-        >
-
-        <p
-            id="projectPhotosStatus"
-            class="form-help"
-        >
-            No photographs selected.
-        </p>
-
-    </div>
-
-
-    <div style="margin-top: 20px; display: flex; gap: 12px;">
+    <div class="project-form-actions">
 
         <button
             id="saveProjectButton"
